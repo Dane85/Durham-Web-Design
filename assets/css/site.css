@@ -126,11 +126,16 @@ section { padding: clamp(72px, 10vw, 120px) 0; }
   .menu-btn { display: inline-grid; }
   .mobile-nav[data-open="true"] { display: block; }
   .mobile-nav {
-    position: fixed; inset: 72px 0 0 0; background: var(--bg); z-index: 49; padding: 12px 20px 32px; overflow-y: auto;
+    /* The header's backdrop-filter makes it the containing block for fixed children,
+       so bottom: 0 would stop at the header. Size the panel from the viewport instead. */
+    position: fixed; top: 72px; left: 0; right: 0;
+    height: calc(100vh - 72px); height: calc(100dvh - 72px);
+    background: var(--bg); z-index: 49; padding: 12px 20px 32px; overflow-y: auto; overscroll-behavior: contain;
     border-top: 1px solid var(--line);
   }
   .mobile-nav a { display: flex; justify-content: space-between; padding: 18px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font: 600 1.15rem/1.2 var(--font-display); }
   .mobile-nav .btn { width: 100%; margin-top: 24px; border-bottom: 0; justify-content: center; font-family: var(--font-body); }
+  .mobile-nav .btn-primary { color: var(--bg); }
 }
 
 /* ---------- Hero ---------- */
