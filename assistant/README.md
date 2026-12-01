@@ -1,6 +1,6 @@
 # Website assistant (Durham Web Design)
 
-A chat assistant for durhamweb.design. It answers questions about the business from a fixed set of facts and can pass a visitor's details to the Epic OS lead inbox.
+A chat assistant for durhamweb.design, named Epic. The name is set in two places: `NAME` at the top of `/assets/js/assistant.js` and the first line of the system prompt in `chat.php`. It answers questions about the business from a fixed set of facts and can pass a visitor's details to the Epic OS lead inbox.
 
 - `chat.php`: the server endpoint. Holds the facts and rules (the system prompt), calls the Claude API, enforces limits.
 - `/assets/js/assistant.js`: the chat button and panel.
