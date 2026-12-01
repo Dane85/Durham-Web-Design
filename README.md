@@ -35,7 +35,6 @@ Built on dedicated **Epic Expressions** cloud infrastructure (Hetzner Ashburn No
 - **Local Starter:** $1,499.99 CAD setup + $49.99/mo CAD care
 - **Growth Business:** $2,899.99 CAD setup + $129.99/mo CAD care *(Featured)*
 - **Custom App / E-Commerce:** $4,999.99+ CAD setup + $249.99+/mo CAD care
-- **AI website assistant (add-on, new Nov 30 2026):** from $749.99 CAD setup + from $79.99/mo CAD. Advertised on the home page (`#ai`); no live assistant is deployed yet.
 
 ---
 
