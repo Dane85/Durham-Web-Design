@@ -9,8 +9,15 @@
   var started = false;
 
   function hasWebGL() {
-    try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); }
-    catch (e) { return false; }
+    try {
+      if (!window.WebGLRenderingContext) return false;
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return false;
+      // Release the test context straight away so it does not count against the browser's limit.
+      var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext();
+      return true;
+    } catch (e) { return false; }
   }
 
   function load() {
@@ -35,7 +42,7 @@
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0, 8.4);
+    camera.position.set(0, 0, 9.5); // far enough back that the outer ring and its light never touch the box edge
 
     function dotTex() {
       var c = document.createElement('canvas'); c.width = c.height = 64;
@@ -46,7 +53,7 @@
     var dot = dotTex();
     var cyan = new THREE.Color(0x22d3ee), blue = new THREE.Color(0x2563eb);
 
-    var group = new THREE.Group(); group.scale.setScalar(1.75); scene.add(group);
+    var group = new THREE.Group(); group.scale.setScalar(1.55); scene.add(group);
 
     // Faceted core, logo cyan at the top fading to logo blue at the bottom.
     var coreGeo = new THREE.IcosahedronGeometry(0.72, 1);
@@ -120,18 +127,40 @@
     });
     hero.addEventListener('pointerleave', function () { mx = 0; my = 0; });
 
-    function draw() { renderer.render(scene, camera); }
+    var lost = false;
+    function draw() { if (!lost) renderer.render(scene, camera); }
 
     box.classList.add('is-live');
 
+    // Pause when the hero is off screen or the tab is hidden. Time only moves while it is drawing,
+    // so it carries on from where it stopped instead of jumping. Capped at 60 fps to spare batteries.
+    var visible = true, raf = 0, last = 0, due = 0, elapsed = 0, FRAME = 1000 / 60;
+    function kick() { if (!reduce && !raf && !lost && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+
+    // If the graphics driver drops the 3D context, stop drawing and pick up again when it comes back.
+    canvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault(); lost = true; last = 0;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    });
+    canvas.addEventListener('webglcontextrestored', function () {
+      lost = false; dot.needsUpdate = true; size();
+      if (reduce) draw(); else kick();
+    });
+
     if (reduce) { core.rotation.set(0.2, 0.6, 0); draw(); return; }
 
-    // Pause when the hero is off screen or the tab is hidden.
-    var visible = true, raf = 0, clock = new THREE.Clock();
-    function frame() {
+    function frame(now) {
       raf = 0;
-      if (!visible || document.hidden) return;
-      var t = clock.getElapsedTime();
+      if (!visible || document.hidden || lost) { last = 0; return; }
+      raf = requestAnimationFrame(frame);
+      if (last) {
+        if (now < due - 2) return; // skip extra frames on high refresh screens
+        elapsed += Math.min(now - last, 100) / 1000; // a long pause counts as at most 0.1 s, so no jump
+      }
+      due = Math.max(due + FRAME, now); // keep an even 60 fps average without bursts
+      if (!last) due = now + FRAME;
+      last = now;
+      var t = elapsed;
       core.rotation.y = t * 0.25; core.rotation.x = Math.sin(t * 0.3) * 0.25;
       shell.rotation.y = nodes.rotation.y = -t * 0.12; shell.rotation.x = nodes.rotation.x = t * 0.05;
       group.position.y = Math.sin(t * 0.8) * 0.06;
@@ -139,9 +168,7 @@
       group.rotation.x += (my * 0.25 - group.rotation.x) * 0.05;
       sats.forEach(function (o) { var a = t * o.speed; o.sat.position.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0); });
       draw();
-      raf = requestAnimationFrame(frame);
     }
-    function kick() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; kick(); }).observe(box);
     }
