@@ -268,18 +268,33 @@
     }
 
     // --- Size ---
-    var vw = 1, vh = 1;
+    var vw = 1, vh = 1, FOCUS_X = 0.74, stacked = false;
     function resize() {
       var r = host.getBoundingClientRect();
       vw = Math.max(1, r.width); vh = Math.max(1, r.height);
       renderer.setSize(vw, vh, false);
-      camera.aspect = vw / vh;
       // Frame the region: wide screens put the land to the right of the headline; phones look from higher up.
+      // On wide screens the projection centre is moved right with a view offset, so the towns stay clear of
+      // the copy at any window shape (a world shift alone drifts under the headline on short, wide windows).
       var wide = vw / vh;
-      camera.fov = wide < 1.3 ? 50 : 40;
+      // Above 1100px the CSS lays the scene behind the copy; at 1100px and below it sits under the copy (site.css).
+      stacked = vw <= 1100;
+      camera.fov = stacked ? 50 : 40;
+      if (!stacked) {
+        var full = vw * 2 * FOCUS_X;
+        camera.aspect = full / vh;
+        camera.setViewOffset(full, vh, 0, 0, vw, vh);
+        // Shrink the region to fit the free right half (about 0.34 x aspect keeps Pickering to Bowmanville in it).
+        camera.zoom = Math.min(1, Math.max(0.45, 0.34 * wide));
+      } else {
+        camera.aspect = vw / vh;
+        camera.clearViewOffset();
+        camera.zoom = 1;
+      }
       camera.updateProjectionMatrix();
-      world.position.x = wide > 1.25 ? 3.0 : 0;
+      world.position.x = 0;
       world.position.z = 0;
+      onScroll();
       requestRender();
     }
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
@@ -305,7 +320,9 @@
 
     // --- Scroll: camera rises and pulls back as you leave the hero ---
     var scrollK = 0;
-    function onScroll() { scrollK = Math.min(1, Math.max(0, window.scrollY / Math.max(1, vh))); }
+    // Lift the camera as the scene scrolls away. Measured from the scene itself, so a scene placed under the
+    // copy (phones) starts level instead of already fully lifted.
+    function onScroll() { var d = stacked ? -host.getBoundingClientRect().top : window.scrollY; scrollK = Math.min(1, Math.max(0, d / Math.max(1, vh))); }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
     // --- Loop: 60 fps cap, pause off screen / hidden, smooth clock ---
@@ -331,8 +348,7 @@
       mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 3);
       terrainMat.uniforms.uTime.value = t;
 
-      var ar = vw / vh;
-      var narrow = ar < 1.3;
+      var narrow = stacked;
       var baseY = narrow ? 4.3 : 3.9, baseZ = narrow ? 5.4 : 6.2, drift = narrow ? 0.25 : 0.6;
       camera.position.set(Math.sin(t * 0.05) * drift + mouse.x * 0.8, baseY + scrollK * 2.2 - mouse.y * 0.35, baseZ + scrollK * 1.5);
       camera.lookAt(world.position.x * 0.62, 0.1, narrow ? -0.15 : 0.1);
