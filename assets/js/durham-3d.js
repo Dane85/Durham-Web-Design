@@ -278,7 +278,8 @@
       // the copy at any window shape (a world shift alone drifts under the headline on short, wide windows).
       var wide = vw / vh;
       // Above 1100px the CSS lays the scene behind the copy; at 1100px and below it sits under the copy (site.css).
-      stacked = vw <= 1100;
+      // Same test as the CSS media query (viewport width, scrollbar included), not the scene's own width.
+      stacked = window.matchMedia('(max-width: 1100px)').matches;
       camera.fov = stacked ? 50 : 40;
       if (!stacked) {
         var full = vw * 2 * FOCUS_X;
