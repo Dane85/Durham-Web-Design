@@ -489,7 +489,9 @@ section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
   .cards { grid-template-columns: 1fr; }
   #services .card:nth-child(n) { grid-column: auto; }
   .case-visual { min-height: 0; }
-  /* Phones and tablets: headline on top, Durham Region scene underneath. */
+}
+/* Phones, tablets and small laptops: headline on top, Durham Region scene underneath (keeps the towns off the copy). */
+@media (max-width: 1100px) {
   .hero { min-height: 0; justify-content: flex-start; }
   .hero .hero-inner { order: 1; padding-top: calc(var(--header-h) + 36px); padding-bottom: 0; }
   .scene { order: 2; position: relative; inset: auto; z-index: 0; height: min(88vw, 440px); margin: -8px 0 -36px;
