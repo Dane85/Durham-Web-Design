@@ -121,10 +121,15 @@
 
   <main id="main">
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
+    <!-- HERO: full-bleed 3D Durham Region (assets/js/durham-3d.js). The CSS fallback shows until it draws, or instead of it. -->
+    <section class="hero" id="hero">
+      <div class="scene" id="scene3d" aria-hidden="true">
+        <div class="scene-fallback"></div>
+        <div class="scene-labels" id="sceneLabels"></div>
+      </div>
+      <div class="scene-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
           <div class="eyebrow">Web design &middot; Durham Region, Ontario</div>
           <h1>Websites that load fast and bring in <span class="grad">local customers.</span></h1>
           <p class="lead">I build custom websites for small businesses in Oshawa, Whitby, Ajax, Pickering and across Durham Region, then look after them once they're live. You deal with the developer directly, from the first coffee to launch day and beyond.</p>
@@ -138,8 +143,15 @@
             <li><svg><use href="#i-check"/></svg>No page-builder bloat</li>
           </ul>
         </div>
-
-        <div class="hero-3d" id="hero3d" aria-hidden="true"></div>
+      </div>
+      <div class="wrap">
+        <dl class="hero-stats reveal" aria-label="Recent project at a glance: GM Salaried Retirees Association">
+          <div><dt>~0.3s</dt><dd>Page response time</dd></div>
+          <div><dt>5</dt><dd>Custom-built pages</dd></div>
+          <div><dt>18px</dt><dd>Desktop body text, sized for older readers</dd></div>
+          <div><dt>0</dt><dd>Plugins to patch</dd></div>
+          <div class="live"><dt><span class="pulse" aria-hidden="true"></span><span class="sr-only">Status</span></dt><dd>gmsalariedretirees.com is live, and maintained by Durham Web Design</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -532,6 +544,7 @@
           </ul>
         </div>
       </div>
+      <div class="footer-word" aria-hidden="true">Durham Web Design</div>
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Durham Web Design &middot; Durham Region, Ontario</span>
         <span>A service of Epic Expressions &middot; <a href="/privacy/">Privacy</a></span>
@@ -587,6 +600,42 @@
       } else { els.forEach(function (el) { el.classList.add('in'); }); }
       // Safety net: never leave content hidden (e.g. print, screenshots, odd browsers).
       setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 2500);
+
+      // Spotlight on cards: the glow follows the pointer (CSS reads --mx / --my).
+      var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (fine) {
+        document.querySelectorAll('.card, .plan, .compare-col').forEach(function (el) {
+          el.addEventListener('pointermove', function (e) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      }
+      // Case study metrics tilt gently in 3D with the pointer.
+      var cv = document.querySelector('.case-visual'), cm = document.querySelector('.case-metrics');
+      if (fine && !calm && cv && cm) {
+        cv.addEventListener('pointermove', function (e) {
+          var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          cm.style.transform = 'rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg) translateZ(0)';
+        });
+        cv.addEventListener('pointerleave', function () { cm.style.transform = ''; });
+      }
+      // Stagger reveals inside grids.
+      ['.cards', '.plans', '.steps', '.compare', '.strip ul', '.faq'].forEach(function (sel) {
+        document.querySelectorAll(sel + ' > .reveal, ' + sel + ' > li').forEach(function (el, i) { el.style.setProperty('--d', (i * 0.08) + 's'); });
+      });
+      // "How it works" line fills as the steps scroll into view.
+      var steps = document.querySelector('.steps');
+      if (steps) {
+        var fill = function () {
+          var r = steps.getBoundingClientRect(), vh = window.innerHeight;
+          var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+          steps.style.setProperty('--progress', calm ? 1 : p.toFixed(3));
+        };
+        window.addEventListener('scroll', fill, { passive: true }); fill();
+      }
 
       // Plan buttons pre-fill the message
       document.querySelectorAll('[data-plan]').forEach(function (a) {
@@ -656,6 +705,6 @@
       });
     })();
   </script>
-  <script src="/assets/js/hero-3d.js" defer></script>
+  <script src="/assets/js/durham-3d.js" defer></script>
 </body>
 </html>
