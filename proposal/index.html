@@ -44,6 +44,9 @@
     .scope-head h3 { margin-bottom: 4px; }
     .scope-head span { color: var(--muted); }
     .deliverables-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .p-card[hidden] { display: none; }
+    .project-goals { margin: 16px 0 20px; padding-left: 1.2em; display: grid; gap: 6px; color: var(--ink-2); }
+    .project-goals li::marker { color: var(--accent); }
     .deliverable-item { display: flex; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
     .check-icon { color: var(--ok); flex: none; margin-top: 3px; }
     .deliverable-title { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
@@ -120,6 +123,15 @@
         <div class="meta-item"><div class="meta-label">Valid until</div><div class="meta-val" id="dateExpiryVal">&nbsp;</div></div>
         <div class="meta-item"><div class="meta-label">Phone on file</div><div class="meta-val" id="phoneVal">On file</div></div>
       </div>
+    </section>
+
+    <section class="p-card" id="projectCard" hidden>
+      <div class="eyebrow">Your project</div>
+      <h2 id="projectHeading">What your new site will do</h2>
+      <p class="sub" id="projectIntro"></p>
+      <ul class="project-goals" id="projectGoals"></ul>
+      <div class="deliverables-grid" id="projectExtras"></div>
+      <p class="sub" id="projectTimeline" style="margin-top:16px"></p>
     </section>
 
     <section class="p-card">
@@ -517,18 +529,58 @@
       }
     }
 
+    // Fills the "Your project" card from an AI-drafted proposal (text only; prices always come from TIERS).
+    function renderProjectCard(p) {
+      const card = document.getElementById('projectCard');
+      if (!card || !p || !p.intro) return;
+      document.getElementById('projectIntro').textContent = p.intro;
+      const goals = document.getElementById('projectGoals');
+      goals.textContent = '';
+      (p.goals || []).forEach(g => { const li = document.createElement('li'); li.textContent = g; goals.appendChild(li); });
+      const extras = document.getElementById('projectExtras');
+      extras.textContent = '';
+      (p.extras || []).forEach(x => {
+        const item = document.createElement('div'); item.className = 'deliverable-item';
+        item.innerHTML = '<svg class="check-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><div><div class="deliverable-title"></div><div class="deliverable-desc"></div></div>';
+        item.querySelector('.deliverable-title').textContent = x.title;
+        item.querySelector('.deliverable-desc').textContent = x.desc || '';
+        extras.appendChild(item);
+      });
+      document.getElementById('projectTimeline').textContent = p.timeline || '';
+      card.hidden = false;
+    }
+
     // Load from URL and/or JSON
     async function initProposal() {
       const params = new URLSearchParams(window.location.search);
       
       const paramId = params.get('id');
+
+      // 0. AI-drafted proposals (made on /ai/tools/) live on this site
+      let aiProposal = null;
+      if (paramId && /^AI-[A-Z2-9]{10}$/.test(paramId)) {
+        try {
+          const aiRes = await fetch('/ai/proposal.php?id=' + encodeURIComponent(paramId));
+          if (aiRes.ok) {
+            const aiJson = await aiRes.json();
+            if (aiJson.success && aiJson.proposal) {
+              aiProposal = aiJson.proposal;
+              if (aiProposal.contact) proposalData.client = aiProposal.contact;
+              if (aiProposal.business) proposalData.business = aiProposal.business;
+              if (aiProposal.tier && TIERS[aiProposal.tier]) proposalData.tier = aiProposal.tier;
+              if (aiProposal.phone) proposalData.phone = aiProposal.phone;
+              proposalData.id = aiProposal.id;
+            }
+          }
+        } catch (e) {}
+      }
       const paramClient = params.get('client') || params.get('name') || params.get('contact');
       const paramBiz = params.get('biz') || params.get('business');
       const paramTier = params.get('tier');
       const paramPhone = params.get('phone');
 
       // 1. If ID provided, attempt to load from proposals API
-      if (paramId) {
+      if (paramId && !aiProposal) {
         try {
           let loaded = false;
           try {
@@ -634,6 +686,7 @@
 
       // Activate Selected Tier
       selectTier(proposalData.tier);
+      renderProjectCard(aiProposal);
 
       // Custom Stripe Checkout URL override (if passed in URL)
       // Only Stripe Payment Links are accepted; anything else keeps the tier's default link.
