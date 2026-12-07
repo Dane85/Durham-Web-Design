@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /dashboard/
 Disallow: /assistant/
+Disallow: /ai/
 
 Sitemap: https://durhamweb.design/sitemap.xml

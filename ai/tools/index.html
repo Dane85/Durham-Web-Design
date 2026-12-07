@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sales tools | Durham Web Design</title>
+  <link rel="icon" type="image/png" href="/assets/images/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>(function(){try{var t=localStorage.getItem('dwd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <style>
+    body { background: var(--bg); }
+    main { padding: calc(var(--header-h) + 28px) 0 80px; }
+    h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 6px; }
+    h2 { font-size: 1.35rem; margin: 0 0 12px; }
+    h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+    [hidden] { display: none !important; }
+    .muted { color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(18px, 3vw, 28px); margin-top: 18px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+    .tab { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer; }
+    .tab[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid2 .full { grid-column: 1 / -1; }
+    .field textarea { min-height: 110px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    .btn-sm { min-height: 38px; padding: 8px 14px; font-size: .9rem; }
+    .pill { display: inline-block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
+    .pill.new { border-color: var(--accent); color: var(--accent); }
+    .pill.warn { border-color: var(--no); color: var(--no); }
+    .spend { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .spend div { padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .spend b { display: block; font-size: 1.1rem; }
+    .meter { height: 6px; border-radius: 6px; background: var(--bg-alt); margin-top: 6px; overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--accent); }
+    .draft { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+    .draft:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+    .draft textarea { width: 100%; min-height: 220px; font: inherit; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+    .draft input[type=text] { width: 100%; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+    ul.plain { margin: 6px 0; padding-left: 1.2em; color: var(--ink-2); }
+    .msg { padding: 12px 14px; border-radius: 12px; background: var(--bg-alt); color: var(--ink-2); margin-top: 12px; }
+    .msg.err { color: var(--no); }
+    pre.copy { white-space: pre-wrap; background: var(--bg-alt); padding: 14px; border-radius: 12px; font: inherit; }
+    .list-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .list-row:first-child { border-top: 0; }
+    @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Durham Web Design home"><img src="/assets/images/logo-160.png" alt="" width="40" height="40"><span>Durham Web Design</span></a>
+      <div class="nav-actions"><button class="btn btn-ghost btn-sm" id="signOut" type="button" hidden>Sign out</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Sales tools</h1>
+    <p class="muted">Private to Dane. Everything here is a draft: nothing is ever sent to a client from this page.</p>
+
+    <section class="card" id="offCard" hidden>
+      <h2>Tools are switched off</h2>
+      <p>To switch them on, add one line to <code>/etc/epic-ops.env</code> on the server with a password you choose: <code>AI_TOOLS_PASSWORD=...</code></p>
+    </section>
+
+    <section class="card" id="signInCard" hidden>
+      <h2>Sign in</h2>
+      <form id="signInForm" class="row">
+        <div class="field" style="flex:1;min-width:220px"><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+      <div class="msg err" id="signInMsg" hidden></div>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card">
+        <h2>AI spending</h2>
+        <div class="spend" id="spend"></div>
+        <p class="muted" style="margin-top:10px;font-size:.9rem">Daily caps reset at 7 PM Toronto time (midnight UTC). The Claude Console limit of $100 a month stays the hard stop.</p>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="leads">Lead replies</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="audit">Prospect check</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="proposal">Proposals</button>
+      </div>
+
+      <!-- Lead replies -->
+      <section class="card" data-panel="leads">
+        <h2>Reply drafts for new enquiries</h2>
+        <p class="muted">A draft is written for every quote form and website check request. Edit it, then open it in your email and send it yourself.</p>
+        <div class="row"><label><input type="checkbox" id="showDone"> Show done and archived</label><button class="btn btn-ghost btn-sm" id="refreshDrafts" type="button">Refresh</button></div>
+        <div id="drafts" style="margin-top:16px"></div>
+        <h3>Draft a reply to an enquiry from somewhere else</h3>
+        <form id="pasteForm" class="grid2">
+          <div class="field"><label for="pName">Their name</label><input id="pName" type="text"></div>
+          <div class="field"><label for="pBiz">Business</label><input id="pBiz" type="text"></div>
+          <div class="field"><label for="pEmail">Email <span class="opt">(optional)</span></label><input id="pEmail" type="email"></div>
+          <div class="field"><label for="pSite">Their website <span class="opt">(optional)</span></label><input id="pSite" type="text" placeholder="theirbusiness.ca"></div>
+          <div class="field full"><label for="pMsg">Their message</label><textarea id="pMsg" required placeholder="Paste the email, Facebook message or call notes"></textarea></div>
+          <div class="full"><button class="btn btn-primary" type="submit">Write a draft</button></div>
+        </form>
+        <div id="pasteOut"></div>
+      </section>
+
+      <!-- Prospect check -->
+      <section class="card" data-panel="audit" hidden>
+        <h2>Check a prospect's website</h2>
+        <p class="muted">Same check as the public <a href="/audit/">/audit/</a> page, plus "What I noticed" bullets ready for an outreach email.</p>
+        <form id="auditForm" class="grid2">
+          <div class="field"><label for="aUrl">Website</label><input id="aUrl" type="text" required placeholder="prospect.ca"></div>
+          <div class="field"><label for="aBiz">Business name <span class="opt">(optional)</span></label><input id="aBiz" type="text"></div>
+          <div class="full"><button class="btn btn-primary" type="submit">Run the check</button></div>
+        </form>
+        <div id="auditOut"></div>
+        <h3>Recent checks</h3>
+        <div id="auditList" class="muted">None yet.</div>
+      </section>
+
+      <!-- Proposals -->
+      <section class="card" data-panel="proposal" hidden>
+        <h2>Turn notes into a proposal page</h2>
+        <p class="muted">The AI writes the intro, goals and project points and picks the package. Prices and payment links always come from the fixed packages on /proposal/.</p>
+        <form id="propForm" class="grid2">
+          <div class="field"><label for="prContact">Client name</label><input id="prContact" type="text"></div>
+          <div class="field"><label for="prBiz">Business</label><input id="prBiz" type="text" required></div>
+          <div class="field"><label for="prPhone">Phone <span class="opt">(optional)</span></label><input id="prPhone" type="tel"></div>
+          <div class="field full"><label for="prNotes">Your notes</label><textarea id="prNotes" required placeholder="What they do, what they want, pages, features, budget hints, anything from the call"></textarea></div>
+          <div class="full"><button class="btn btn-primary" type="submit">Write the proposal</button></div>
+        </form>
+        <div id="propOut"></div>
+        <h3>Past proposals</h3>
+        <div id="propList" class="muted">None yet.</div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    function el(tag, attrs, text) {
+      var n = document.createElement(tag);
+      if (attrs) Object.keys(attrs).forEach(function (k) { if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function msg(box, text, isErr) { box.textContent = ''; box.appendChild(el('div', { class: 'msg' + (isErr ? ' err' : '') }, text)); }
+    var ERRORS = {
+      daily_cap: 'Today’s spending cap for this tool is used up. It resets at 7 PM Toronto time.',
+      daily_calls: 'Today’s limit for this tool is used up. It resets at 7 PM Toronto time.',
+      monthly_cap: 'This month’s AI budget for the site is used up.',
+      fetch_failed: 'That site could not be loaded (it may be down, blocking robots or not a normal web page).',
+      bad_url: 'That doesn’t look like a website address.',
+      sign_in: 'Your sign-in has expired. Reload the page.',
+      offline: 'This tool is switched off on the server.'
+    };
+    async function api(path, body) {
+      var res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) });
+      var data = {}; try { data = await res.json(); } catch (e) {}
+      if (!res.ok) { var err = new Error(ERRORS[data.error] || ('Something went wrong (' + (data.error || res.status) + ').')); err.code = data.error; throw err; }
+      return data;
+    }
+    function busy(btn, on, label) { if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || 'Working…'; btn.disabled = true; } else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; } }
+    function copy(text, btn) { navigator.clipboard.writeText(text).then(function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1500); }); }
+    function when(ts) { return new Date(ts * 1000).toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+    function money(n) { return '$' + Number(n).toFixed(n < 1 ? 3 : 2); }
+
+    // ---------- Sign in ----------
+    async function boot() {
+      var s = await api('/ai/tools.php', { action: 'status' });
+      if (!s.tools_on) { $('offCard').hidden = false; return; }
+      if (!s.signed_in) { $('signInCard').hidden = false; $('pw').focus(); return; }
+      $('app').hidden = false; $('signOut').hidden = false;
+      renderSpend(s.spend);
+      loadDrafts(); loadAudits(); loadProposals();
+    }
+    $('signInForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      try { await api('/ai/tools.php', { action: 'sign_in', password: $('pw').value }); location.reload(); }
+      catch (err) { $('signInMsg').hidden = false; $('signInMsg').textContent = err.code === 'wrong_password' ? 'Wrong password.' : err.message; }
+    });
+    $('signOut').addEventListener('click', async function () { await api('/ai/tools.php', { action: 'sign_out' }); location.reload(); });
+    async function refreshSpend() { try { var s = await api('/ai/tools.php', { action: 'status' }); if (s.spend) renderSpend(s.spend); } catch (e) {} }
+    function renderSpend(sp) {
+      var box = $('spend'); box.textContent = '';
+      var names = { chat: 'Website chat', lead: 'Lead replies', audit: 'Website checks', proposal: 'Proposals' };
+      var m = el('div'); m.appendChild(el('span', { class: 'muted' }, 'This month, all site AI'));
+      m.appendChild(el('b', null, money(sp.month_usd) + ' of ' + money(sp.month_cap_usd)));
+      var bar = el('div', { class: 'meter' }); var fill = el('i'); fill.style.width = Math.min(100, sp.month_usd / sp.month_cap_usd * 100) + '%'; bar.appendChild(fill); m.appendChild(bar);
+      box.appendChild(m);
+      Object.keys(sp.features).forEach(function (k) {
+        var f = sp.features[k]; var d = el('div');
+        d.appendChild(el('span', { class: 'muted' }, (names[k] || k) + ' today' + (f.enabled ? '' : ' (off)')));
+        d.appendChild(el('b', null, money(f.today_usd) + ' of ' + money(f.cap_usd)));
+        d.appendChild(el('span', { class: 'muted', style: 'font-size:.85rem' }, f.today_calls + ' of ' + f.cap_calls + ' uses'));
+        box.appendChild(d);
+      });
+    }
+
+    // ---------- Tabs ----------
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t.getAttribute('data-tab'); });
+      });
+    });
+
+    // ---------- Lead replies ----------
+    var allDrafts = [];
+    async function loadDrafts() {
+      try { var d = await api('/ai/tools.php', { action: 'drafts' }); allDrafts = d.drafts; renderDrafts(); }
+      catch (err) { msg($('drafts'), err.message, true); }
+    }
+    $('refreshDrafts').addEventListener('click', loadDrafts);
+    $('showDone').addEventListener('change', renderDrafts);
+    function renderDrafts() {
+      var box = $('drafts'); box.textContent = '';
+      var rows = allDrafts.filter(function (r) { return $('showDone').checked || r.status === 'new'; });
+      if (!rows.length) { box.appendChild(el('p', { class: 'muted' }, 'No new drafts. New enquiries show up here within a minute.')); return; }
+      rows.forEach(function (r) { box.appendChild(draftCard(r, true)); });
+    }
+    function draftCard(r, saved) {
+      var L = r.lead, D = r.draft;
+      var wrap = el('div', { class: 'draft' });
+      var top = el('div', { class: 'row', style: 'margin-top:0;justify-content:space-between' });
+      top.appendChild(el('b', null, (L.name || 'Someone') + (L.business ? ', ' + L.business : '')));
+      var tags = el('span');
+      tags.appendChild(el('span', { class: 'pill ' + (r.status === 'new' ? 'new' : '') }, r.status || 'draft'));
+      tags.appendChild(document.createTextNode(' '));
+      tags.appendChild(el('span', { class: 'pill' + (D.fit === 'not a lead' ? ' warn' : '') }, D.fit));
+      top.appendChild(tags); wrap.appendChild(top);
+      wrap.appendChild(el('p', { class: 'muted', style: 'margin:6px 0' }, (r.at ? when(r.at) + ' · ' : '') + (L.source || '') + (L.email ? ' · ' + L.email : '') + (L.phone ? ' · ' + L.phone : '') + (L.website ? ' · ' + L.website : '')));
+      wrap.appendChild(el('p', null, D.summary));
+      wrap.appendChild(el('p', null, 'Rough quote: ' + D.quote));
+      if (L.message) { var det = el('details'); det.appendChild(el('summary', null, 'What they wrote')); det.appendChild(el('p', { class: 'muted' }, L.message)); wrap.appendChild(det); }
+      var subj = el('input', { type: 'text', 'aria-label': 'Subject' }); subj.value = D.subject; wrap.appendChild(subj);
+      var body = el('textarea', { 'aria-label': 'Email body', style: 'margin-top:8px' }); body.value = D.body; wrap.appendChild(body);
+      if (D.questions_to_ask && D.questions_to_ask.length) { wrap.appendChild(el('b', null, 'Still to find out')); var q = el('ul', { class: 'plain' }); D.questions_to_ask.forEach(function (x) { q.appendChild(el('li', null, x)); }); wrap.appendChild(q); }
+      if (D.watch_out && D.watch_out.length) { wrap.appendChild(el('b', null, 'Watch out')); var w = el('ul', { class: 'plain' }); D.watch_out.forEach(function (x) { w.appendChild(el('li', null, x)); }); wrap.appendChild(w); }
+      var row = el('div', { class: 'row' });
+      var bCopy = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, 'Copy email');
+      bCopy.addEventListener('click', function () { copy('Subject: ' + subj.value + '\n\n' + body.value, bCopy); });
+      row.appendChild(bCopy);
+      if (L.email) {
+        var bMail = el('a', { class: 'btn btn-primary btn-sm', target: '_blank', rel: 'noopener' }, 'Open in Gmail');
+        var refresh = function () { bMail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(L.email) + '&su=' + encodeURIComponent(subj.value) + '&body=' + encodeURIComponent(body.value); };
+        refresh(); subj.addEventListener('input', refresh); body.addEventListener('input', refresh);
+        row.appendChild(bMail);
+      }
+      if (saved) {
+        [['done', 'Mark done'], ['archived', 'Archive'], ['new', 'Move back to new']].forEach(function (pair) {
+          if (pair[0] === r.status) return;
+          var b = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, pair[1]);
+          b.addEventListener('click', async function () { try { await api('/ai/tools.php', { action: 'draft_status', id: r.id, status: pair[0] }); r.status = pair[0]; renderDrafts(); } catch (err) { alertBox(wrap, err); } });
+          row.appendChild(b);
+        });
+      }
+      wrap.appendChild(row);
+      return wrap;
+    }
+    function alertBox(parent, err) { parent.appendChild(el('div', { class: 'msg err' }, err.message)); }
+    $('pasteForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = e.submitter || this.querySelector('button'); busy(btn, true, 'Writing…'); $('pasteOut').textContent = '';
+      try {
+        var d = await api('/ai/lead-draft.php', { name: $('pName').value, business: $('pBiz').value, email: $('pEmail').value, website: $('pSite').value, message: $('pMsg').value, source: 'Pasted into tools' });
+        $('pasteOut').appendChild(draftCard(d.draft, true)); allDrafts.unshift(d.draft); refreshSpend();
+      } catch (err) { msg($('pasteOut'), err.message, true); }
+      busy(btn, false);
+    });
+
+    // ---------- Prospect check ----------
+    $('auditForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = e.submitter || this.querySelector('button'); busy(btn, true, 'Checking (about 20 seconds)…'); $('auditOut').textContent = '';
+      try { var d = await api('/ai/audit.php', { url: $('aUrl').value, business: $('aBiz').value }); renderAudit(d); loadAudits(); refreshSpend(); }
+      catch (err) { msg($('auditOut'), err.message, true); }
+      busy(btn, false);
+    });
+    function renderAudit(d) {
+      var r = d.report, box = $('auditOut'); box.textContent = '';
+      box.appendChild(el('h3', null, d.site + ': ' + r.overall));
+      box.appendChild(el('p', null, r.headline + ' ' + r.summary));
+      if (d.facts) { var f = el('ul', { class: 'plain' }); Object.keys(d.facts).forEach(function (k) { f.appendChild(el('li', null, k + ': ' + d.facts[k])); }); box.appendChild(f); }
+      var noticed = (r.outreach_noticed || []).map(function (t) { return '• ' + t; }).join('\n');
+      if (noticed) {
+        box.appendChild(el('b', null, 'What I noticed (for the email)'));
+        box.appendChild(el('pre', { class: 'copy' }, noticed));
+        var b = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, 'Copy bullets'); b.addEventListener('click', function () { copy(noticed, b); }); box.appendChild(b);
+      }
+      box.appendChild(el('h3', null, 'Top fixes'));
+      var ol = el('ol', { class: 'plain' }); (r.top_fixes || []).forEach(function (x) { ol.appendChild(el('li', null, x.title + ': ' + x.how)); }); box.appendChild(ol);
+      box.appendChild(el('p', { class: 'muted' }, 'Public report link to share: https://durhamweb.design/audit/ (they get their own instant check there).'));
+    }
+    async function loadAudits() {
+      try {
+        var d = await api('/ai/tools.php', { action: 'audits' }); var box = $('auditList'); box.textContent = '';
+        if (!d.audits.length) { box.textContent = 'None yet.'; return; }
+        d.audits.forEach(function (a) { var r = el('div', { class: 'list-row' }); r.appendChild(el('span', null, a.site + (a.business ? ' (' + a.business + ')' : '') + ': ' + a.headline)); r.appendChild(el('span', { class: 'muted' }, a.overall + ' · ' + when(a.at))); box.appendChild(r); });
+      } catch (e) {}
+    }
+
+    // ---------- Proposals ----------
+    $('propForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = e.submitter || this.querySelector('button'); busy(btn, true, 'Writing…'); $('propOut').textContent = '';
+      try { var d = await api('/ai/proposal.php', { action: 'generate', contact: $('prContact').value, business: $('prBiz').value, phone: $('prPhone').value, notes: $('prNotes').value }); renderProposal(d.proposal); loadProposals(); refreshSpend(); }
+      catch (err) { msg($('propOut'), err.message, true); }
+      busy(btn, false);
+    });
+    function renderProposal(p) {
+      var box = $('propOut'); box.textContent = '';
+      var link = location.origin + '/proposal/?id=' + p.id;
+      box.appendChild(el('h3', null, p.business + ' · ' + p.id));
+      if (p.questions_for_dane && p.questions_for_dane.length) { box.appendChild(el('b', null, 'Settle these before you send it')); var q = el('ul', { class: 'plain' }); p.questions_for_dane.forEach(function (x) { q.appendChild(el('li', null, x)); }); box.appendChild(q); }
+      var g = el('div', { class: 'grid2' });
+      function field(label, node, full) { var f = el('div', { class: 'field' + (full ? ' full' : '') }); f.appendChild(el('label', null, label)); f.appendChild(node); g.appendChild(f); return node; }
+      var tier = el('select'); [['starter', 'Local Starter ($1,499.99)'], ['growth', 'Growth Business ($2,899.99)'], ['custom', 'Custom Build (from $4,999.99)']].forEach(function (o) { var op = el('option', { value: o[0] }, o[1]); if (o[0] === p.tier) op.selected = true; tier.appendChild(op); });
+      field('Package', tier);
+      var contact = field('Client name', el('input', { type: 'text' })); contact.value = p.contact || '';
+      var intro = field('Intro', el('textarea'), true); intro.value = p.intro || '';
+      var goals = field('Goals (one per line)', el('textarea'), true); goals.value = (p.goals || []).join('\n');
+      var extras = field('Project points (one per line: Title | description)', el('textarea'), true); extras.value = (p.extras || []).map(function (x) { return x.title + ' | ' + x.desc; }).join('\n');
+      var timeline = field('Timeline', el('input', { type: 'text' }), true); timeline.value = p.timeline || '';
+      box.appendChild(g);
+      var row = el('div', { class: 'row' });
+      var save = el('button', { class: 'btn btn-primary btn-sm', type: 'button' }, 'Save changes');
+      var status = el('span', { class: 'muted' });
+      save.addEventListener('click', async function () {
+        busy(save, true, 'Saving…');
+        try {
+          await api('/ai/proposal.php', { action: 'save', id: p.id, tier: tier.value, contact: contact.value, intro: intro.value,
+            goals: goals.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+            extras: extras.value.split('\n').map(function (s) { var i = s.indexOf('|'); return i < 0 ? { title: s.trim(), desc: '' } : { title: s.slice(0, i).trim(), desc: s.slice(i + 1).trim() }; }).filter(function (x) { return x.title; }),
+            timeline: timeline.value });
+          status.textContent = 'Saved.';
+        } catch (err) { status.textContent = err.message; }
+        busy(save, false);
+      });
+      row.appendChild(save);
+      row.appendChild(el('a', { class: 'btn btn-ghost btn-sm', href: link, target: '_blank', rel: 'noopener' }, 'Open the proposal page'));
+      var cp = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, 'Copy link'); cp.addEventListener('click', function () { copy(link, cp); }); row.appendChild(cp);
+      row.appendChild(status);
+      box.appendChild(row);
+    }
+    async function loadProposals() {
+      try {
+        var d = await api('/ai/proposal.php', { action: 'list' }); var box = $('propList'); box.textContent = '';
+        if (!d.proposals.length) { box.textContent = 'None yet.'; return; }
+        d.proposals.forEach(function (p) {
+          var r = el('div', { class: 'list-row' });
+          var a = el('a', { href: '#' }, p.business + (p.contact ? ' (' + p.contact + ')' : '') + ' · ' + p.tier);
+          a.addEventListener('click', async function (e) { e.preventDefault(); var g = await api('/ai/proposal.php', { action: 'get', id: p.id }); renderProposal(g.proposal); $('propOut').scrollIntoView({ behavior: 'smooth' }); });
+          r.appendChild(a); r.appendChild(el('span', { class: 'muted' }, p.id + ' · ' + when(p.at))); box.appendChild(r);
+        });
+      } catch (e) {}
+    }
+
+    boot().catch(function (err) { $('offCard').hidden = false; $('offCard').querySelector('p').textContent = 'Could not reach the server: ' + err.message; });
+  })();
+  </script>
+</body>
+</html>

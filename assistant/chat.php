@@ -73,6 +73,9 @@ if (!$enabled) {
     out(503, ['error' => 'assistant_offline']);
 }
 
+// Shared AI spend ledger: the chat's daily dollar cap and the site-wide monthly cap.
+require_once __DIR__ . '/../ai/lib.php';
+
 // Only this site's own pages may call the endpoint.
 $allowed = array_filter(array_map('trim', explode(',', $ENV['ASSISTANT_ALLOWED_ORIGINS']
     ?? 'https://durhamweb.design,https://www.durhamweb.design')));
@@ -114,6 +117,10 @@ if (!allow_hit('ip10-' . $ipKey, PER_IP_10MIN, 600) || !allow_hit('ipday-' . $ip
     out(429, ['error' => 'slow_down']);
 }
 if (!allow_hit('all-' . gmdate('Ymd'), $cap, 86400)) {
+    out(429, ['error' => 'daily_limit']);
+}
+// Up to two model calls per message, each well under half a cent on Haiku.
+if (ai_budget_check('chat', 0.01) !== null) {
     out(429, ['error' => 'daily_limit']);
 }
 
@@ -229,6 +236,9 @@ function ask_model(array $ENV, string $apiKey, string $system, array $tools, arr
         ],
         25
     );
+    if (is_array($json['usage'] ?? null)) {
+        ai_record_usage('chat', $ENV['ASSISTANT_MODEL'] ?? 'claude-haiku-5-5', $json['usage']);
+    }
     if ($code !== 200 || !isset($json['content']) || !is_array($json['content'])) {
         error_log('dwd-assistant: model call failed, HTTP ' . $code . ' ' . ($json['error']['type'] ?? ''));
         return null;

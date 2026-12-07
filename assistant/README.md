@@ -37,6 +37,8 @@ Everything was tested against a local stand-in for the Claude API and the lead i
 | Per visitor | 12 messages per 10 minutes, 40 per day |
 | All visitors | 400 messages per day (`ASSISTANT_DAILY_CAP`) |
 
+The chat is also counted in the shared AI spend ledger in `/ai/lib.php` (default $1.00 a day, and the site-wide $40 a month cap). See `/ai/README.md`.
+
 Only pages on durhamweb.design can call the endpoint. No conversation text is written to disk; only message counts are kept, against a keyed hash of the visitor's address.
 
 ## Changing what it knows

@@ -688,6 +688,16 @@
           var anyOk = results.some(function (r) { return r.status === 'fulfilled' && r.value.ok; });
           if (!anyOk) throw new Error('send failed');
 
+          // Ask the server to draft a reply for Dane to review (never sent to the visitor automatically).
+          if (!lead.botcheck) {
+            try {
+              fetch('/ai/lead-draft.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({
+                name: lead.name, business: lead.business, email: lead.email, phone: lead.phone, website: lead.website,
+                need: fd.get('projectGoal') || '', timeline: fd.get('timeline') || '', message: fd.get('message') || '', source: 'Quote form'
+              }) }).catch(function () {});
+            } catch (e3) {}
+          }
+
           form.style.display = 'none';
           ok.style.display = 'block';
           ok.focus();
