@@ -30,7 +30,7 @@ Built on dedicated **Epic Expressions** cloud infrastructure (Hetzner Ashburn No
 
 ---
 
-## 💰 Commercial Pricing Tiers (CAD + Ontario HST)
+## 💰 Commercial Pricing Tiers (CAD, no HST charged)
 
 - **Local Starter:** $1,499.99 CAD setup + $49.99/mo CAD care
 - **Growth Business:** $2,899.99 CAD setup + $129.99/mo CAD care *(Featured)*

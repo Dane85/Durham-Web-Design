@@ -123,7 +123,7 @@ PROMPT;
         'properties' => [
             'summary'          => ['type' => 'string', 'description' => 'One sentence: who they are and what they want'],
             'fit'              => ['type' => 'string', 'enum' => ['Local Starter', 'Growth Business', 'Custom Build', 'AI assistant add-on', 'Unclear', 'not a lead']],
-            'quote'            => ['type' => 'string', 'description' => 'Rough quote in one line, using only listed prices, plus HST'],
+            'quote'            => ['type' => 'string', 'description' => 'Rough quote in one line, using only listed prices, no HST'],
             'subject'          => ['type' => 'string'],
             'body'             => ['type' => 'string'],
             'questions_to_ask' => ['type' => 'array', 'items' => ['type' => 'string']],

@@ -387,7 +387,7 @@ const AI_BUSINESS_FACTS = <<<'FACTS'
 Durham Web Design is a one-person web design business in Durham Region, Ontario, run by Dane Watts (Oshawa).
 - Custom hand-coded websites for small businesses (no WordPress or page builders by default), redesigns and speed fixes, quote forms, online booking and card payments through Stripe, hosting and ongoing care.
 - Area: Oshawa, Whitby, Ajax, Pickering, Bowmanville, Courtice, Brooklin and the rest of Durham Region.
-- Packages, in Canadian dollars plus 13% HST:
+- Packages, in Canadian dollars, no HST (the business is not HST-registered, never add tax):
   - Local Starter: $1,499.99 setup + $49.99/month care. Up to 5 custom pages, mobile-first, on-page SEO basics, hosting, SSL, security updates, nightly backups.
   - Growth Business: $2,899.99 setup + $129.99/month care. Up to 10 pages, quote and lead forms, speed tuning, 1 hour of updates each month, priority support.
   - Custom Build: from $4,999.99 setup + from $249.99/month care. Online stores, member portals, booking systems and other custom features.
