@@ -46,6 +46,15 @@
     pre.copy { white-space: pre-wrap; background: var(--bg-alt); padding: 14px; border-radius: 12px; font: inherit; }
     .list-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
     .list-row:first-child { border-top: 0; }
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .svc { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+    .svc b { display: block; }
+    .svc .state { font-weight: 700; font-size: .9rem; }
+    .svc.ok .state { color: var(--ok); }
+    .svc.minor .state, .svc.maintenance .state { color: var(--accent); }
+    .svc.major { border-color: var(--no); }
+    .svc.major .state { color: var(--no); }
+    .svc p { margin: 4px 0; font-size: .9rem; }
     @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -86,6 +95,7 @@
         <button class="tab" role="tab" aria-selected="false" data-tab="inbox">Inbox</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="audit">Prospect check</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="proposal">Proposals</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="status">Status</button>
       </div>
 
       <!-- Lead replies -->
@@ -145,6 +155,17 @@
         <h3>Past proposals</h3>
         <div id="propList" class="muted">None yet.</div>
       </section>
+
+      <!-- Status (moved from Epic OS's Monitoring Bay, Dec 16 2026) -->
+      <section class="card" data-panel="status" hidden>
+        <h2>Is it up?</h2>
+        <p class="muted">Bell, Claude, Google, your banks, your work tools and your sites, read from each company's official status page (or the StatusGator outage tracker where there is none). Readings are kept for 5 minutes.</p>
+        <div class="row"><button class="btn btn-ghost btn-sm" id="refreshStatus" type="button">Check now</button><span class="muted" id="statusWhen"></span></div>
+        <div id="statusSummary" class="row"></div>
+        <div id="statusBoard"></div>
+        <h3>This server</h3>
+        <div id="serverVitals" class="spend"></div>
+      </section>
     </div>
   </main>
 
@@ -188,7 +209,7 @@
       document.cookie = 'dwd_in=1; path=/; max-age=1209600; secure; samesite=lax';
       openTabFromHash();
       renderSpend(s.spend);
-      loadDrafts(); loadAudits(); loadProposals(); loadInbox();
+      loadDrafts(); loadAudits(); loadProposals(); loadInbox(); loadStatus(false);
     }
     $('signInForm').addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -291,6 +312,48 @@
       } catch (err) { msg($('pasteOut'), err.message, true); }
       busy(btn, false);
     });
+
+    // ---------- Status board ----------
+    async function loadStatus(refresh) {
+      var btn = $('refreshStatus'); if (refresh) busy(btn, true, 'Checking…');
+      try { var d = await api('/ai/tools.php', { action: 'status_board', refresh: !!refresh }); renderStatus(d.board); }
+      catch (err) { msg($('statusBoard'), err.message, true); }
+      if (refresh) busy(btn, false);
+    }
+    $('refreshStatus').addEventListener('click', function () { loadStatus(true); });
+    function gb(n) { return n == null ? '?' : (n / 1073741824).toFixed(1) + ' GB'; }
+    function renderStatus(b) {
+      $('statusWhen').textContent = 'Checked ' + new Date(b.checked_at).toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
+      var sum = $('statusSummary'); sum.textContent = '';
+      var names = { ok: 'all good', minor: 'having issues', major: 'down', maintenance: 'maintenance', unknown: 'couldn’t check', none: 'link only' };
+      Object.keys(names).forEach(function (k) { if (b.summary[k]) sum.appendChild(el('span', { class: 'pill' + (k === 'major' ? ' warn' : k === 'minor' ? ' new' : '') }, b.summary[k] + ' ' + names[k])); });
+      var board = $('statusBoard'); board.textContent = '';
+      b.groups.forEach(function (g) {
+        var list = b.services.filter(function (x) { return x.group === g.id; });
+        if (!list.length) return;
+        board.appendChild(el('h3', null, g.label));
+        var grid = el('div', { class: 'svc-grid' });
+        list.forEach(function (x) {
+          var c = el('div', { class: 'svc ' + x.state });
+          c.appendChild(el('b', null, x.name));
+          c.appendChild(el('span', { class: 'state' }, x.label));
+          c.appendChild(el('p', { class: 'muted' }, x.what));
+          if (x.detail) c.appendChild(el('p', null, x.detail));
+          (x.incidents || []).slice(0, 3).forEach(function (i) { c.appendChild(el('p', null, '• ' + i.title + (i.note ? ': ' + i.note : ''))); });
+          if (x.reports && x.reports.last_hour) c.appendChild(el('p', { class: 'muted' }, x.reports.last_hour + ' user report' + (x.reports.last_hour === 1 ? '' : 's') + ' in the last hour' + (x.reports.ontario ? ' (' + x.reports.ontario + ' from Ontario recently)' : '')));
+          if (x.link) { var a = el('a', { href: x.link, target: '_blank', rel: 'noopener' }, x.link_label || 'Status page'); var p = el('p'); p.appendChild(a); c.appendChild(p); }
+          grid.appendChild(c);
+        });
+        board.appendChild(grid);
+      });
+      var s = b.server || {}, v = $('serverVitals'); v.textContent = '';
+      [['Load (1 min)', s.load ? s.load[0] + ' on ' + s.cpus + ' CPU' + (s.cpus === 1 ? '' : 's') : '?'],
+       ['Memory', gb(s.mem_used) + ' of ' + gb(s.mem_total)],
+       ['Disk', gb(s.disk_used) + ' of ' + gb(s.disk_total)],
+       ['Up for', s.uptime_days != null ? s.uptime_days + ' days' : '?']].forEach(function (pair) {
+        var d = el('div'); d.appendChild(el('span', { class: 'muted' }, pair[0])); d.appendChild(el('b', null, pair[1])); v.appendChild(d);
+      });
+    }
 
     // ---------- Inbox ----------
     var inbox = { lead: [], ticket: [], accept: [] };

@@ -16,7 +16,11 @@ Signing in on `/ai/tools/` also sets a plain marker cookie (`dwd_in=1`, not a cr
 
 `record.php` keeps three kinds of record on this site, in the same private data folder: every enquiry (home page form, `/audit/` form, website chat), every support request from `/support/`, and every proposal acceptance from `/proposal/`. They used to be copied to the Epic OS dashboard (`os.durhamweb.design`); nothing on this site posts there any more. Dane reads them in the Inbox tab on `/ai/tools/` and marks them done or archived. They are business records, so they are not deleted automatically. Support requests, proposal acceptances and chat leads also send Dane an email through Web3Forms (the forms already did).
 
-`/ai/tools/` is Dane's private page for all three, plus today's spending. `lib.php` holds the shared budget, limits, storage and sign-in code.
+`/ai/tools/` is Dane's private page for all three, plus today's spending.
+
+## Status (no AI)
+
+The Status tab (`/ai/tools/#status`) is the service status board that used to be Epic OS's Monitoring Bay (moved here when Epic OS was retired on 2026-12-16). `status-board.php` reads each company's official status page (Statuspage JSON for Claude, Notion, GitHub, Zapier, GoDaddy, Wealthsimple; Google's Workspace incidents feed), or StatusGator's page for Bell, Stripe, Scotiabank and Capital One, plus a plain load of each of Dane's sites. KOHO and Neo have no readable feed, so their cards only link out. Readings are cached for 5 minutes in the data folder (`status-board.json`); "Check now" re-reads at most once a minute. The tab also shows this server's load, memory, disk and uptime. To add a service, add one entry to `dwdStatusCatalog()`. `lib.php` holds the shared budget, limits, storage and sign-in code.
 
 ## Turning it on
 
