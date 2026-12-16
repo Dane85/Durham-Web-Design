@@ -459,6 +459,9 @@ section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
 .site-footer li { margin-bottom: 10px; }
 .site-footer li a { color: var(--ink-2); text-decoration: none; }
 .site-footer li a:hover { color: var(--ink); text-decoration: underline; }
+.site-footer .footer-contact { margin-top: 20px; }
+.footer-contact a { display: inline-flex; align-items: center; gap: 8px; }
+.footer-contact svg { width: 16px; height: 16px; flex: none; }
 .footer-word {
   margin: 56px 0 0; font: 800 clamp(2.2rem, 9.4vw, 8.6rem)/.9 var(--font-display); letter-spacing: -0.06em; white-space: nowrap; user-select: none;
   background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 14%, transparent), transparent 92%); -webkit-background-clip: text; background-clip: text; color: transparent;
