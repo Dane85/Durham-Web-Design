@@ -3,7 +3,7 @@
 // and the links only appear after the server confirms the sign-in. The tools themselves check the sign-in again.
 (function () {
   if (!/(?:^|; )dwd_in=1(?:;|$)/.test(document.cookie)) return;
-  var LINKS = [['Inbox', '/ai/tools/#inbox'], ['Lead replies', '/ai/tools/#leads'], ['Proposals', '/ai/tools/#proposal'], ['Prospect check', '/ai/tools/#audit']];
+  var LINKS = [['Inbox', '/ai/tools/#inbox'], ['Lead replies', '/ai/tools/#leads'], ['Proposals', '/ai/tools/#proposal'], ['Prospect check', '/ai/tools/#audit'], ['Status', '/ai/tools/#status']];
   function post(body) {
     return fetch('/ai/tools.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) })
       .then(function (r) { return r.json(); });

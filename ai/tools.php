@@ -10,6 +10,7 @@
  *   POST {"action":"audits"}                     -> recent website checks
  *   POST {"action":"inbox"}                      -> enquiries, support requests and proposal acceptances
  *   POST {"action":"inbox_status","id","status"} -> new | done | archived
+ *   POST {"action":"status_board","refresh":bool} -> service status board + server vitals (status-board.php)
  *
  * Tools stay off until AI_TOOLS_PASSWORD is set in /etc/epic-ops.env.
  */
@@ -58,7 +59,14 @@ if ($action === 'draft_status') {
     $id = (string)($in['id'] ?? '');
     $status = (string)($in['status'] ?? '');
     if (!preg_match('/^\d{8}-\d{6}-[a-z2-9]{6}$/', $id) || !in_array($status, ['new', 'done', 'archived'], true)) {
-        ai_out(400, ['error' => 'bad_request']);
+        if ($action === 'status_board') {
+    require __DIR__ . '/status-board.php';
+    $board = dwdStatus(!empty($in['refresh']));
+    $board['server'] = dwdServerVitals();
+    ai_out(200, ['ok' => true, 'board' => $board]);
+}
+
+ai_out(400, ['error' => 'bad_request']);
     }
     $path = ai_data_dir('drafts') . '/' . $id . '.json';
     $d = ai_read_file_json($path);
@@ -101,7 +109,14 @@ if ($action === 'inbox_status') {
         if (str_starts_with($id, $prefix)) $folder = $f;
     }
     if ($folder === null || !preg_match('/^[LTA]-[A-Z2-9]{8}$/', $id) || !in_array($status, ['new', 'done', 'archived'], true)) {
-        ai_out(400, ['error' => 'bad_request']);
+        if ($action === 'status_board') {
+    require __DIR__ . '/status-board.php';
+    $board = dwdStatus(!empty($in['refresh']));
+    $board['server'] = dwdServerVitals();
+    ai_out(200, ['ok' => true, 'board' => $board]);
+}
+
+ai_out(400, ['error' => 'bad_request']);
     }
     $path = ai_data_dir($folder) . '/' . $id . '.json';
     $r = ai_read_file_json($path);
@@ -109,6 +124,13 @@ if ($action === 'inbox_status') {
     $r['status'] = $status;
     ai_write_json($path, $r);
     ai_out(200, ['ok' => true]);
+}
+
+if ($action === 'status_board') {
+    require __DIR__ . '/status-board.php';
+    $board = dwdStatus(!empty($in['refresh']));
+    $board['server'] = dwdServerVitals();
+    ai_out(200, ['ok' => true, 'board' => $board]);
 }
 
 ai_out(400, ['error' => 'bad_request']);
