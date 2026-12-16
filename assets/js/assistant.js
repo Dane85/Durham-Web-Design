@@ -77,8 +77,18 @@
       if (!res.ok || !res.body.reply) { history.pop(); fail(res.body.error); return; }
       history.push({ role: 'assistant', content: res.body.reply });
       addMessage('assistant', res.body.reply);
-      if (res.body.lead_sent && typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', { event_category: 'Lead', event_label: 'AI assistant' });
+      if (res.body.lead_sent) {
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { event_category: 'Lead', event_label: 'AI assistant' });
+        // Email Dane a heads-up. The details stay on the server (tools page, Inbox).
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, keepalive: true,
+          body: JSON.stringify({
+            access_key: '86be778f-1b8e-434d-95ed-16ac46065844',
+            subject: '[Website chat] New lead',
+            from_name: 'Durham Web Design Assistant',
+            message: 'A visitor left their details in the website chat. Open the Inbox tab on https://durhamweb.design/ai/tools/ to see them.'
+          })
+        }).catch(function () {});
       }
     }).catch(function () {
       history.pop(); fail();

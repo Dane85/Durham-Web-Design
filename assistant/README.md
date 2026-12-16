@@ -25,7 +25,7 @@ The API key stays on the server. With no key, `chat.php?status=1` returns `{"ena
 Everything was tested against a local stand-in for the Claude API and the lead inbox. Two things can only be confirmed with the real key:
 
 - the live Claude API accepts the request as written (model `claude-haiku-5-5`, header `anthropic-version: 2023-06-01`; both can be changed with `ASSISTANT_MODEL` and `ANTHROPIC_VERSION` in the env file);
-- Epic OS accepts a lead posted from the server at `https://os.durhamweb.design/api/leads`.
+- Leads from the chat are saved on this site (`ai_record_save` in `/ai/lib.php`) and show in the Inbox on `/ai/tools/`.
 
 ## Limits
 

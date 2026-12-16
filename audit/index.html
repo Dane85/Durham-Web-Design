@@ -263,7 +263,7 @@
         try {
           var results = await Promise.allSettled([
             fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(web3) }),
-            fetch('https://os.durhamweb.design/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+            fetch('/ai/record.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ type: 'lead' }, lead)) })
           ]);
           if (!results.some(function (r) { return r.status === 'fulfilled' && r.value.ok; })) throw new Error('send failed');
 

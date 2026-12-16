@@ -2,7 +2,7 @@
 /**
  * Durham Web Design: shared helpers for the AI features.
  *
- * Used by /ai/lead-draft.php, /ai/audit.php, /ai/proposal.php, /ai/tools.php
+ * Used by /ai/lead-draft.php, /ai/audit.php, /ai/proposal.php, /ai/record.php, /ai/tools.php
  * and /assistant/chat.php. Everything here is prefixed ai_ so it can sit beside
  * chat.php's own functions.
  *
@@ -147,6 +147,23 @@ function ai_write_json(string $path, array $data): bool {
     if (@file_put_contents($tmp, json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)) === false) return false;
     @chmod($tmp, 0600);
     return @rename($tmp, $path);
+}
+
+/** Where each kind of record is kept: [folder, id prefix]. */
+const AI_RECORD_TYPES = ['lead' => ['leads', 'L-'], 'ticket' => ['tickets', 'T-'], 'accept' => ['accepts', 'A-']];
+
+/**
+ * Saves one enquiry, support request or proposal acceptance. Returns its id, or null.
+ * These are business records: they are kept until Dane removes them.
+ */
+function ai_record_save(string $type, array $data): ?string {
+    if (!isset(AI_RECORD_TYPES[$type])) return null;
+    [$folder, $prefix] = AI_RECORD_TYPES[$type];
+    $id = ai_new_id($prefix, 8);
+    $ok = ai_write_json(ai_data_dir($folder) . '/' . $id . '.json', [
+        'id' => $id, 'at' => time(), 'type' => $type, 'status' => 'new', 'data' => $data,
+    ]);
+    return $ok ? $id : null;
 }
 
 function ai_read_file_json(string $path): ?array {
