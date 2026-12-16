@@ -184,15 +184,18 @@
       if (!s.tools_on) { $('offCard').hidden = false; return; }
       if (!s.signed_in) { $('signInCard').hidden = false; $('pw').focus(); return; }
       $('app').hidden = false; $('signOut').hidden = false;
+      // Marker (not a credential) that lets the public pages know to ask whether to show the private menu.
+      document.cookie = 'dwd_in=1; path=/; max-age=1209600; secure; samesite=lax';
+      openTabFromHash();
       renderSpend(s.spend);
       loadDrafts(); loadAudits(); loadProposals(); loadInbox();
     }
     $('signInForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      try { await api('/ai/tools.php', { action: 'sign_in', password: $('pw').value }); location.reload(); }
+      try { await api('/ai/tools.php', { action: 'sign_in', password: $('pw').value }); document.cookie = 'dwd_in=1; path=/; max-age=1209600; secure; samesite=lax'; location.reload(); }
       catch (err) { $('signInMsg').hidden = false; $('signInMsg').textContent = err.code === 'wrong_password' ? 'Wrong password.' : err.message; }
     });
-    $('signOut').addEventListener('click', async function () { await api('/ai/tools.php', { action: 'sign_out' }); location.reload(); });
+    $('signOut').addEventListener('click', async function () { await api('/ai/tools.php', { action: 'sign_out' }); document.cookie = 'dwd_in=; path=/; max-age=0; secure; samesite=lax'; location.reload(); });
     async function refreshSpend() { try { var s = await api('/ai/tools.php', { action: 'status' }); if (s.spend) renderSpend(s.spend); } catch (e) {} }
     function renderSpend(sp) {
       var box = $('spend'); box.textContent = '';
@@ -215,8 +218,15 @@
       t.addEventListener('click', function () {
         document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
         document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t.getAttribute('data-tab'); });
+        if (location.hash !== '#' + t.getAttribute('data-tab')) history.replaceState(null, '', '#' + t.getAttribute('data-tab'));
       });
     });
+    // Menu links such as /ai/tools/#inbox open that tab.
+    function openTabFromHash() {
+      var t = document.querySelector('.tab[data-tab="' + location.hash.slice(1).replace(/[^a-z]/g, '') + '"]');
+      if (t) t.click();
+    }
+    window.addEventListener('hashchange', openTabFromHash);
 
     // ---------- Lead replies ----------
     var allDrafts = [];
@@ -427,5 +437,6 @@
     boot().catch(function (err) { $('offCard').hidden = false; $('offCard').querySelector('p').textContent = 'Could not reach the server: ' + err.message; });
   })();
   </script>
+  <script src="/assets/js/owner.js" defer></script>
 </body>
 </html>

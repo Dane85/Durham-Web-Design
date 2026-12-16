@@ -8,6 +8,10 @@ Three features that use the same Claude API key as the website chat (`ANTHROPIC_
 | **Instant website check.** A visitor sends their URL on `/audit/` and sees a one-page check about 20 seconds later. Signed in on `/ai/tools/`, Dane or the team can check a prospect and copy "What I noticed" bullets for outreach. | Public and Dane | `audit.php`, `inspect.php`, `/audit/` |
 | **Proposal generator.** Dane types notes, the AI picks a package and writes the intro, goals and project points, Dane edits and saves, and the client gets `/proposal/?id=AI-...`. Prices and payment links always come from the fixed packages on the proposal page. | Dane | `proposal.php`, `/proposal/` |
 
+## One sign-in, links in the menu
+
+Signing in on `/ai/tools/` also sets a plain marker cookie (`dwd_in=1`, not a credential). On the public pages `assets/js/owner.js` does nothing unless that marker is present; when it is, it asks `tools.php` whether the real sign-in cookie is valid and only then adds a "My tools" menu (Inbox, Lead replies, Proposals, Prospect check, Sign out) to the header. The home page footer has a "Sign in" link. `/ai/tools/#inbox` and the other hashes open that tab.
+
 ## Inbox (no AI)
 
 `record.php` keeps three kinds of record on this site, in the same private data folder: every enquiry (home page form, `/audit/` form, website chat), every support request from `/support/`, and every proposal acceptance from `/proposal/`. They used to be copied to the Epic OS dashboard (`os.durhamweb.design`); nothing on this site posts there any more. Dane reads them in the Inbox tab on `/ai/tools/` and marks them done or archived. They are business records, so they are not deleted automatically. Support requests, proposal acceptances and chat leads also send Dane an email through Web3Forms (the forms already did).
