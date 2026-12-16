@@ -58,7 +58,7 @@
   </header>
   <main class="wrap">
     <h1>Sales tools</h1>
-    <p class="muted">Private to Dane. Everything here is a draft: nothing is ever sent to a client from this page.</p>
+    <p class="muted">Private to Dane. Nothing is ever sent to a client from this page.</p>
 
     <section class="card" id="offCard" hidden>
       <h2>Tools are switched off</h2>
@@ -83,6 +83,7 @@
 
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-tab="leads">Lead replies</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="inbox">Inbox</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="audit">Prospect check</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="proposal">Proposals</button>
       </div>
@@ -103,6 +104,16 @@
           <div class="full"><button class="btn btn-primary" type="submit">Write a draft</button></div>
         </form>
         <div id="pasteOut"></div>
+      </section>
+
+      <!-- Inbox -->
+      <section class="card" data-panel="inbox" hidden>
+        <h2>Inbox</h2>
+        <p class="muted">Everything the website has collected: accepted proposals, support requests, and every enquiry from the forms and the chat. These are kept until you archive them.</p>
+        <div class="row"><label><input type="checkbox" id="showInboxDone"> Show done and archived</label><button class="btn btn-ghost btn-sm" id="refreshInbox" type="button">Refresh</button></div>
+        <h3>Accepted proposals</h3><div id="inboxAccept" class="muted">None yet.</div>
+        <h3>Support requests</h3><div id="inboxTicket" class="muted">None yet.</div>
+        <h3>Enquiries</h3><div id="inboxLead" class="muted">None yet.</div>
       </section>
 
       <!-- Prospect check -->
@@ -173,15 +184,18 @@
       if (!s.tools_on) { $('offCard').hidden = false; return; }
       if (!s.signed_in) { $('signInCard').hidden = false; $('pw').focus(); return; }
       $('app').hidden = false; $('signOut').hidden = false;
+      // Marker (not a credential) that lets the public pages know to ask whether to show the private menu.
+      document.cookie = 'dwd_in=1; path=/; max-age=1209600; secure; samesite=lax';
+      openTabFromHash();
       renderSpend(s.spend);
-      loadDrafts(); loadAudits(); loadProposals();
+      loadDrafts(); loadAudits(); loadProposals(); loadInbox();
     }
     $('signInForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      try { await api('/ai/tools.php', { action: 'sign_in', password: $('pw').value }); location.reload(); }
+      try { await api('/ai/tools.php', { action: 'sign_in', password: $('pw').value }); document.cookie = 'dwd_in=1; path=/; max-age=1209600; secure; samesite=lax'; location.reload(); }
       catch (err) { $('signInMsg').hidden = false; $('signInMsg').textContent = err.code === 'wrong_password' ? 'Wrong password.' : err.message; }
     });
-    $('signOut').addEventListener('click', async function () { await api('/ai/tools.php', { action: 'sign_out' }); location.reload(); });
+    $('signOut').addEventListener('click', async function () { await api('/ai/tools.php', { action: 'sign_out' }); document.cookie = 'dwd_in=; path=/; max-age=0; secure; samesite=lax'; location.reload(); });
     async function refreshSpend() { try { var s = await api('/ai/tools.php', { action: 'status' }); if (s.spend) renderSpend(s.spend); } catch (e) {} }
     function renderSpend(sp) {
       var box = $('spend'); box.textContent = '';
@@ -204,8 +218,15 @@
       t.addEventListener('click', function () {
         document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
         document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t.getAttribute('data-tab'); });
+        if (location.hash !== '#' + t.getAttribute('data-tab')) history.replaceState(null, '', '#' + t.getAttribute('data-tab'));
       });
     });
+    // Menu links such as /ai/tools/#inbox open that tab.
+    function openTabFromHash() {
+      var t = document.querySelector('.tab[data-tab="' + location.hash.slice(1).replace(/[^a-z]/g, '') + '"]');
+      if (t) t.click();
+    }
+    window.addEventListener('hashchange', openTabFromHash);
 
     // ---------- Lead replies ----------
     var allDrafts = [];
@@ -270,6 +291,61 @@
       } catch (err) { msg($('pasteOut'), err.message, true); }
       busy(btn, false);
     });
+
+    // ---------- Inbox ----------
+    var inbox = { lead: [], ticket: [], accept: [] };
+    async function loadInbox() {
+      try { var d = await api('/ai/tools.php', { action: 'inbox' }); inbox = d.inbox; renderInbox(); }
+      catch (err) { msg($('inboxLead'), err.message, true); }
+    }
+    $('refreshInbox').addEventListener('click', loadInbox);
+    $('showInboxDone').addEventListener('change', renderInbox);
+    function renderInbox() {
+      var fresh = 0;
+      [['accept', 'inboxAccept'], ['ticket', 'inboxTicket'], ['lead', 'inboxLead']].forEach(function (pair) {
+        var box = $(pair[1]); box.textContent = ''; box.className = '';
+        var all = inbox[pair[0]] || [];
+        fresh += all.filter(function (r) { return r.status === 'new'; }).length;
+        var rows = all.filter(function (r) { return $('showInboxDone').checked || r.status === 'new'; });
+        if (!rows.length) { box.className = 'muted'; box.textContent = 'Nothing new.'; return; }
+        rows.forEach(function (r) { box.appendChild(inboxCard(r)); });
+      });
+      var tab = document.querySelector('.tab[data-tab="inbox"]');
+      if (tab) tab.textContent = fresh ? 'Inbox (' + fresh + ')' : 'Inbox';
+    }
+    function inboxCard(r) {
+      var d = r.data, wrap = el('div', { class: 'draft' }), title, meta = [], body = '';
+      if (r.type === 'accept') {
+        title = (d.business || 'A client') + ' accepted';
+        meta = ['Signed by ' + d.name, d.email, d.phone, d.build_tier, d.care_tier, d.total_deposit ? 'Deposit ' + d.total_deposit : '', d.proposal_id];
+      } else if (r.type === 'ticket') {
+        title = (d.property_name || 'Support') + ': ' + d.title;
+        meta = [d.client_name, d.client_email, d.category, d.priority, d.meeting_requested ? 'Meeting asked for ' + d.meeting_requested.replace('T', ' at ') : ''];
+        body = d.notes;
+      } else {
+        title = (d.name || 'Someone') + (d.business ? ', ' + d.business : '');
+        meta = [d.channel, d.email, d.phone, d.website, d.pkg];
+        body = d.notes;
+      }
+      var top = el('div', { class: 'row', style: 'margin-top:0;justify-content:space-between' });
+      top.appendChild(el('b', null, title));
+      top.appendChild(el('span', { class: 'pill ' + (r.status === 'new' ? 'new' : '') }, r.status));
+      wrap.appendChild(top);
+      wrap.appendChild(el('p', { class: 'muted', style: 'margin:6px 0' }, [when(r.at)].concat(meta.filter(Boolean)).join(' · ')));
+      if (body) wrap.appendChild(el('p', null, body));
+      var row = el('div', { class: 'row' });
+      if (r.type === 'accept' && /^https:\/\/durhamweb\.design\/proposal\//.test(d.proposal_url || '')) {
+        row.appendChild(el('a', { class: 'btn btn-ghost btn-sm', href: d.proposal_url, target: '_blank', rel: 'noopener' }, 'Open the proposal'));
+      }
+      [['done', 'Mark done'], ['archived', 'Archive'], ['new', 'Move back to new']].forEach(function (pair) {
+        if (pair[0] === r.status) return;
+        var b = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, pair[1]);
+        b.addEventListener('click', async function () { try { await api('/ai/tools.php', { action: 'inbox_status', id: r.id, status: pair[0] }); r.status = pair[0]; renderInbox(); } catch (err) { alertBox(wrap, err); } });
+        row.appendChild(b);
+      });
+      wrap.appendChild(row);
+      return wrap;
+    }
 
     // ---------- Prospect check ----------
     $('auditForm').addEventListener('submit', async function (e) {
@@ -353,7 +429,7 @@
           var r = el('div', { class: 'list-row' });
           var a = el('a', { href: '#' }, p.business + (p.contact ? ' (' + p.contact + ')' : '') + ' · ' + p.tier);
           a.addEventListener('click', async function (e) { e.preventDefault(); var g = await api('/ai/proposal.php', { action: 'get', id: p.id }); renderProposal(g.proposal); $('propOut').scrollIntoView({ behavior: 'smooth' }); });
-          r.appendChild(a); r.appendChild(el('span', { class: 'muted' }, p.id + ' · ' + when(p.at))); box.appendChild(r);
+          r.appendChild(a); r.appendChild(el('span', { class: 'muted' }, (p.accepted_at ? 'Accepted ' + when(p.accepted_at) + ' · ' : '') + p.id + ' · ' + when(p.at))); box.appendChild(r);
         });
       } catch (e) {}
     }
@@ -361,5 +437,6 @@
     boot().catch(function (err) { $('offCard').hidden = false; $('offCard').querySelector('p').textContent = 'Could not reach the server: ' + err.message; });
   })();
   </script>
+  <script src="/assets/js/owner.js" defer></script>
 </body>
 </html>

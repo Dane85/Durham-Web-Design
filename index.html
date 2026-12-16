@@ -558,7 +558,7 @@
       <div class="footer-word" aria-hidden="true">Durham Web Design</div>
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Durham Web Design &middot; Durham Region, Ontario</span>
-        <span>A service of Epic Expressions &middot; <a href="/privacy/">Privacy</a></span>
+        <span>A service of Epic Expressions &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/ai/tools/" rel="nofollow">Sign in</a></span>
       </div>
     </div>
   </footer>
@@ -694,7 +694,7 @@
         try {
           var results = await Promise.allSettled([
             fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }),
-            fetch('https://os.durhamweb.design/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+            fetch('/ai/record.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ type: 'lead' }, lead)) })
           ]);
           var anyOk = results.some(function (r) { return r.status === 'fulfilled' && r.value.ok; });
           if (!anyOk) throw new Error('send failed');
@@ -728,5 +728,6 @@
   </script>
   <script src="/assets/js/durham-3d.js" defer></script>
   <script src="/assets/js/assistant.js" defer></script>
+  <script src="/assets/js/owner.js" defer></script>
 </body>
 </html>

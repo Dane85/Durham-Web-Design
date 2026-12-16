@@ -517,12 +517,25 @@
       };
 
       try {
-        // Fire async acceptance webhook to Epic Expressions OS proposals API (with fallback to /dashboard/api.php)
-        fetch('https://os.durhamweb.design/api/proposals', {
+        // Keep the acceptance on this site (Dane reads it on /ai/tools/, Inbox) and email him a heads-up.
+        payload.type = 'accept';
+        fetch('/ai/record.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
           keepalive: true
+        }).catch(() => {});
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            access_key: '86be778f-1b8e-434d-95ed-16ac46065844',
+            subject: '[Proposal accepted] ' + businessName,
+            from_name: 'Durham Web Design Proposals',
+            business: businessName, signed_by: signature, email: signerEmail,
+            package: payload.build_tier, care_plan: careTier, deposit: String(totalDeposit), proposal: payload.proposal_url
+          })
         }).catch(() => {});
       } catch (e) {
         console.warn('Acceptance dispatch caught:', e);
@@ -579,44 +592,7 @@
       const paramTier = params.get('tier');
       const paramPhone = params.get('phone');
 
-      // 1. If ID provided, attempt to load from proposals API
-      if (paramId && !aiProposal) {
-        try {
-          let loaded = false;
-          try {
-            const osRes = await fetch('https://os.durhamweb.design/api/proposals?id=' + encodeURIComponent(paramId));
-            if (osRes.ok) {
-              const osJson = await osRes.json();
-              if (osJson.success && osJson.proposal) {
-                const p = osJson.proposal;
-                if (p.contact) proposalData.client = p.contact;
-                if (p.business) proposalData.business = p.business;
-                if (p.tier && TIERS[p.tier.toLowerCase()]) proposalData.tier = p.tier.toLowerCase();
-                if (p.phone) proposalData.phone = p.phone;
-                if (p.id) proposalData.id = p.id;
-                loaded = true;
-              }
-            }
-          } catch (err) {}
-
-          if (!loaded) {
-            const res = await fetch('/dashboard/api.php?action=get_proposal&id=' + encodeURIComponent(paramId));
-            if (res.ok) {
-              const json = await res.json();
-              if (json.success && json.proposal) {
-                const p = json.proposal;
-                if (p.contact) proposalData.client = p.contact;
-                if (p.business) proposalData.business = p.business;
-                if (p.tier && TIERS[p.tier.toLowerCase()]) proposalData.tier = p.tier.toLowerCase();
-                if (p.phone) proposalData.phone = p.phone;
-                if (p.id) proposalData.id = p.id;
-              }
-            }
-          }
-        } catch (e) {
-          console.warn('Could not fetch proposal by ID from API, falling back to params:', e);
-        }
-      }
+      // 1. Proposals made on the old Epic OS dashboard are no longer looked up; the link's own details below still fill the page.
 
       // 2. Query params override / fallback
       if (paramClient) proposalData.client = paramClient;

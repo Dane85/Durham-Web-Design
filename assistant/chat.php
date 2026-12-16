@@ -15,7 +15,7 @@
  *   ANTHROPIC_VERSION          default 2023-06-01
  *   ASSISTANT_DAILY_CAP        default 400  (all visitors, per day)
  *   ASSISTANT_ENABLED          set to 0 to switch the assistant off
- *   ASSISTANT_API_URL, ASSISTANT_LEADS_URL, ASSISTANT_ALLOWED_ORIGINS (tests)
+ *   ASSISTANT_API_URL, ASSISTANT_ALLOWED_ORIGINS (tests)
  *
  * Nothing a visitor types is written to disk here. Only request counts are kept.
  */
@@ -255,23 +255,17 @@ function send_lead(array $ENV, array $input): bool {
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $email = '';
     if ($name === '' || $need === '' || ($email === '' && $phone === '')) return false;
 
-    [$code] = post_json(
-        $ENV['ASSISTANT_LEADS_URL'] ?? 'https://os.durhamweb.design/api/leads',
-        [],
-        [
-            'name'     => $name,
-            'business' => $clean($input['business'] ?? '', 160),
-            'email'    => $email,
-            'phone'    => $phone,
-            'website'  => '',
-            'pkg'      => 'Website assistant enquiry',
-            'notes'    => $need,
-            'channel'  => 'Durham Web Design AI Assistant',
-            'botcheck' => '',
-        ],
-        10
-    );
-    return $code >= 200 && $code < 300;
+    // Kept on this site; Dane reads it on /ai/tools/ (Inbox).
+    return ai_record_save('lead', [
+        'name'     => $name,
+        'business' => $clean($input['business'] ?? '', 160),
+        'email'    => $email,
+        'phone'    => $phone,
+        'website'  => '',
+        'pkg'      => 'Website assistant enquiry',
+        'notes'    => $need,
+        'channel'  => 'Durham Web Design AI Assistant',
+    ]) !== null;
 }
 
 function text_of(array $response): string {

@@ -159,6 +159,7 @@
   </footer>
 
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/owner.js" defer></script>
   <script>
     (function () {
       var catButtons = document.querySelectorAll('.cat-btn');
@@ -229,12 +230,25 @@
         var original = submitBtn.innerHTML;
         submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
         try {
-          var res = await fetch('https://os.durhamweb.design/api/tickets', {
+          payload.type = 'ticket';
+          var res = await fetch('/ai/record.php', {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
           });
           var data = {};
           try { data = await res.json(); } catch (_) {}
-          if (!res.ok || !data.success) throw new Error(data.error || 'The request could not be saved.');
+          if (!res.ok || !data.success) throw new Error(data.error === 'slow_down' ? 'Too many requests from this connection. Please try again in an hour.' : 'The request could not be saved.');
+          // Email Dane a heads-up; the request itself is already saved.
+          fetch('https://api.web3forms.com/submit', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, keepalive: true,
+            body: JSON.stringify({
+              access_key: '86be778f-1b8e-434d-95ed-16ac46065844',
+              subject: '[Support ' + (data.id || '') + '] ' + propName + ': ' + payload.title,
+              from_name: 'Durham Web Design Support',
+              name: payload.client_name, email: payload.client_email, business: propName,
+              category: payload.category, priority: payload.priority, details: payload.notes || 'None given',
+              meeting_requested: payload.meeting_requested || 'No'
+            })
+          }).catch(function () {});
 
           form.style.display = 'none';
           document.getElementById('ticketIdBadge').textContent = data.id || 'Logged';

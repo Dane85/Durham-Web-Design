@@ -74,7 +74,7 @@ if ($action === 'list') {
     $rows = [];
     foreach (glob(ai_data_dir('proposals') . '/AI-*.json') ?: [] as $f) {
         $p = ai_read_file_json($f);
-        if ($p) $rows[] = ['id' => $p['id'], 'business' => $p['business'], 'contact' => $p['contact'], 'tier' => $p['tier'], 'at' => $p['at']];
+        if ($p) $rows[] = ['id' => $p['id'], 'business' => $p['business'], 'contact' => $p['contact'], 'tier' => $p['tier'], 'at' => $p['at'], 'accepted_at' => $p['accepted']['at'] ?? null];
     }
     usort($rows, fn($a, $b) => $b['at'] <=> $a['at']);
     ai_out(200, ['ok' => true, 'proposals' => array_slice($rows, 0, 50)]);

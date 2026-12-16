@@ -8,6 +8,8 @@
  *   POST {"action":"drafts"}                     -> lead reply drafts, newest first
  *   POST {"action":"draft_status","id","status"} -> new | done | archived
  *   POST {"action":"audits"}                     -> recent website checks
+ *   POST {"action":"inbox"}                      -> enquiries, support requests and proposal acceptances
+ *   POST {"action":"inbox_status","id","status"} -> new | done | archived
  *
  * Tools stay off until AI_TOOLS_PASSWORD is set in /etc/epic-ops.env.
  */
@@ -75,6 +77,38 @@ if ($action === 'audits') {
     }
     usort($rows, fn($a, $b) => $b['at'] <=> $a['at']);
     ai_out(200, ['ok' => true, 'audits' => array_slice($rows, 0, 40)]);
+}
+
+if ($action === 'inbox') {
+    $out = [];
+    foreach (AI_RECORD_TYPES as $type => [$folder]) {
+        $rows = [];
+        foreach (glob(ai_data_dir($folder) . '/*.json') ?: [] as $f) {
+            $r = ai_read_file_json($f);
+            if ($r && is_array($r['data'] ?? null)) $rows[] = $r;
+        }
+        usort($rows, fn($a, $b) => $b['at'] <=> $a['at']);
+        $out[$type] = array_slice($rows, 0, 100);
+    }
+    ai_out(200, ['ok' => true, 'inbox' => $out]);
+}
+
+if ($action === 'inbox_status') {
+    $id = (string)($in['id'] ?? '');
+    $status = (string)($in['status'] ?? '');
+    $folder = null;
+    foreach (AI_RECORD_TYPES as [$f, $prefix]) {
+        if (str_starts_with($id, $prefix)) $folder = $f;
+    }
+    if ($folder === null || !preg_match('/^[LTA]-[A-Z2-9]{8}$/', $id) || !in_array($status, ['new', 'done', 'archived'], true)) {
+        ai_out(400, ['error' => 'bad_request']);
+    }
+    $path = ai_data_dir($folder) . '/' . $id . '.json';
+    $r = ai_read_file_json($path);
+    if (!$r) ai_out(404, ['error' => 'not_found']);
+    $r['status'] = $status;
+    ai_write_json($path, $r);
+    ai_out(200, ['ok' => true]);
 }
 
 ai_out(400, ['error' => 'bad_request']);
