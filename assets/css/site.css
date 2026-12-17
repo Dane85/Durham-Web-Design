@@ -392,6 +392,16 @@ section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
 .quote-card .big { position: relative; font: 600 1.4rem/1.42 var(--font-display); letter-spacing: -0.01em; color: var(--ink); margin-bottom: 20px; }
 .quote-card .who { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .95rem; }
 .quote-card .who img { width: 44px; height: 44px; border-radius: 50%; }
+/* About card: Dane's photo and a short intro. Reuses the quote card's surface; the photo runs edge to edge. */
+.about-card { padding: 0; }
+.about-card::before { content: none; }
+.about-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #060709; }
+.about-body { padding: 30px 34px 34px; }
+.about-body h3 { font-size: 1.5rem; margin-bottom: .55em; }
+.about-body p { color: var(--ink-2); margin-bottom: .9em; }
+.about-body .who { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .about-card { max-width: 560px; } }
+@media (max-width: 520px) { .about-body { padding: 24px 22px 26px; } }
 
 /* ---------- FAQ ---------- */
 .faq { max-width: 860px; display: grid; gap: 12px; }
