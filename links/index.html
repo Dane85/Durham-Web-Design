@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links | Durham Web Design</title>
+<meta name="description" content="Every way to reach Durham Web Design in one place: a free quote, a free website check, a call, email, pricing and client support.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://durhamweb.design/links/">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Durham Web Design links">
+<meta property="og:description" content="Every way to reach Durham Web Design in one place.">
+<meta property="og:url" content="https://durhamweb.design/links/">
+<meta property="og:image" content="https://durhamweb.design/assets/images/logo.png">
+<link rel="icon" type="image/png" href="/assets/images/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-33S0Z7WYRG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-33S0Z7WYRG');</script>
+<script>(function(){try{var t=localStorage.getItem('dwd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+/* Durham Web Design "Signal" tokens, taken from the live site's stylesheet.
+   Layout: one 460px column. Who it is on top, the three ways to start, then contact, then the rest, QR last. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #0b1220;
+  --ink-2: #334155;
+  --muted: #5b6577;
+  --line: #dde3ec;
+  --accent: #0369a1;
+  --brand-a: #22d3ee;
+  --brand-b: #2563eb;
+  --cta: linear-gradient(100deg, #1d4ed8, #0e7490);
+  --on-cta: #ffffff;
+  --halo: rgba(37, 99, 235, .16);
+  --shadow: 0 1px 2px rgba(11,18,32,.06), 0 8px 24px -12px rgba(11,18,32,.18);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070b14; --surface: #0f1729; --ink: #e8eef7; --ink-2: #c3cede; --muted: #93a1b7; --line: #1d2940;
+    --accent: #38bdf8; --halo: rgba(34, 211, 238, .2);
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #070b14; --surface: #0f1729; --ink: #e8eef7; --ink-2: #c3cede; --muted: #93a1b7; --line: #1d2940;
+  --accent: #38bdf8; --halo: rgba(34, 211, 238, .2);
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink);
+  background: radial-gradient(44rem 22rem at 50% -6rem, var(--halo), transparent 70%) no-repeat, var(--bg);
+  font: 400 16px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.page { width: 100%; max-width: 460px; margin: 0 auto; padding: 16px 16px 40px; display: flex; flex-direction: column; gap: 28px; }
+
+/* Top bar: the QR button is the first thing under the thumb when the page opens */
+.bar { display: flex; justify-content: flex-end; }
+.qr-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 .92rem/1 var(--font-body); cursor: pointer; box-shadow: var(--shadow);
+  transition: border-color .2s ease;
+}
+.qr-btn:hover { border-color: var(--accent); }
+
+/* Who this is */
+.id { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-top: -8px; }
+.id img {
+  width: 104px; height: 104px; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line), 0 0 44px -6px var(--brand-a);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 6px;
+  font: 600 .72rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+  padding: 8px 14px 8px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-a); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-a) 22%, transparent); }
+h1 { margin: 0; font: 800 2.15rem/1.05 var(--font-display); letter-spacing: -0.04em; text-wrap: balance; }
+.lead { margin: 0; color: var(--ink-2); font-size: 1.06rem; max-width: 30ch; text-wrap: balance; }
+.who { margin: 0; color: var(--muted); font-size: .92rem; }
+.who b { color: var(--ink); font-weight: 600; }
+
+/* Groups of links */
+.group { display: flex; flex-direction: column; gap: 10px; }
+.group h2 {
+  margin: 0 0 2px 4px; font: 600 .72rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.link {
+  display: grid; grid-template-columns: 44px 1fr 22px; align-items: center; gap: 14px;
+  min-height: 68px; padding: 12px 16px 12px 12px;
+  border-radius: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  text-decoration: none; box-shadow: var(--shadow);
+  transition: transform .18s ease, border-color .2s ease;
+}
+.link:hover { transform: translateY(-2px); border-color: var(--accent); }
+.link .chip {
+  width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.link .txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.link b { font: 600 1.04rem/1.25 var(--font-body); }
+.link span.sub { color: var(--muted); font-size: .88rem; line-height: 1.3; overflow-wrap: anywhere; }
+.link .go { color: var(--muted); }
+.link.cta { background: var(--cta); color: var(--on-cta); border-color: transparent; box-shadow: 0 14px 34px -14px var(--brand-b); }
+.link.cta .chip { background: rgba(255,255,255,.18); color: var(--on-cta); }
+.link.cta span.sub, .link.cta .go { color: rgba(255,255,255,.88); }
+
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 600 .95rem/1.2 var(--font-body); text-decoration: none; box-shadow: var(--shadow);
+  transition: transform .18s ease, border-color .2s ease;
+}
+.tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+.tile svg { color: var(--accent); }
+.tile.wide { grid-column: 1 / -1; }
+
+/* QR card. The code always sits on white so any phone camera reads it. */
+.qr-card {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px;
+  border-radius: 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); text-align: center;
+}
+.qr-plate { background: #ffffff; color: #0b1220; border-radius: 14px; padding: 6px; line-height: 0; border: 1px solid var(--line); }
+.qr-plate svg { width: 208px; height: 208px; display: block; }
+.qr-card p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+.qr-card p b { color: var(--ink); }
+.ghost {
+  min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font: 600 .95rem/1 var(--font-body); cursor: pointer; transition: border-color .2s ease;
+}
+.ghost:hover { border-color: var(--accent); }
+
+.areas { margin: 0; text-align: center; color: var(--muted); font-size: .84rem; line-height: 1.7; text-wrap: balance; }
+footer { text-align: center; color: var(--muted); font-size: .84rem; }
+footer a { color: var(--accent); text-underline-offset: 3px; }
+
+/* Full-screen QR for someone to scan off the phone */
+dialog.scan {
+  width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 20px 16px; border: 0;
+  background: var(--bg); color: var(--ink);
+}
+dialog.scan::backdrop { background: var(--bg); }
+.scan-inner { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.scan-inner h2 { margin: 0; font: 800 1.7rem/1.1 var(--font-display); letter-spacing: -0.035em; }
+.scan-inner p { margin: 0; color: var(--ink-2); }
+.scan-inner .qr-plate { padding: 10px; border-radius: 20px; box-shadow: 0 0 60px -10px var(--brand-a); }
+.scan-inner .qr-plate svg { width: min(84vw, 58vh, 420px); height: min(84vw, 58vh, 420px); }
+.scan-inner .ghost { min-height: 52px; padding: 0 28px; background: var(--surface); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 6.5C16 5 14.2 4.5 12 4.5c-2.8 0-5 1.3-5 3.7 0 5.3 10 2.7 10 8 0 2.4-2.2 3.8-5 3.8-2.4 0-4.4-.8-5.3-2.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8L12 3Z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20h-3v-3h3"/></symbol>
+    <symbol id="qr" viewBox="0 0 37 37"><path fill="currentColor" stroke="none" shape-rendering="crispEdges" d="M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h2v1h-2zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM18 6h2v1h-2zM21 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM21 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h1v1h-1zM19 9h5v1h-5zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h1v1h-1zM16 11h2v1h-2zM19 11h3v1h-3zM23 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM27 12h1v1h-1zM4 13h2v1h-2zM7 13h3v1h-3zM16 13h2v1h-2zM19 13h2v1h-2zM24 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h3v1h-3zM10 14h3v1h-3zM17 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM28 14h4v1h-4zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM22 15h2v1h-2zM28 15h1v1h-1zM30 15h2v1h-2zM5 16h1v1h-1zM8 16h1v1h-1zM10 16h2v1h-2zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h2v1h-2zM21 16h1v1h-1zM24 16h3v1h-3zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h2v1h-2zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h5v1h-5zM23 17h3v1h-3zM6 18h2v1h-2zM10 18h2v1h-2zM14 18h2v1h-2zM17 18h2v1h-2zM21 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h4v1h-4zM4 19h2v1h-2zM8 19h2v1h-2zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h2v1h-2zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h6v1h-6zM13 20h1v1h-1zM16 20h2v1h-2zM21 20h1v1h-1zM23 20h3v1h-3zM27 20h1v1h-1zM31 20h1v1h-1zM6 21h4v1h-4zM11 21h3v1h-3zM16 21h6v1h-6zM26 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h3v1h-3zM14 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h5v1h-5zM31 22h2v1h-2zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM15 23h2v1h-2zM18 23h1v1h-1zM21 23h4v1h-4zM31 23h2v1h-2zM4 24h1v1h-1zM9 24h2v1h-2zM12 24h3v1h-3zM19 24h2v1h-2zM23 24h6v1h-6zM30 24h1v1h-1zM12 25h2v1h-2zM15 25h2v1h-2zM18 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM14 26h2v1h-2zM20 26h2v1h-2zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h2v1h-2zM28 27h3v1h-3zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h2v1h-2zM19 28h3v1h-3zM24 28h5v1h-5zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h3v1h-3zM16 29h1v1h-1zM20 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h3v1h-3zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h3v1h-3zM17 30h2v1h-2zM22 30h1v1h-1zM28 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h2v1h-2zM17 31h2v1h-2zM21 31h4v1h-4zM27 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h3v1h-3zM16 32h1v1h-1zM20 32h2v1h-2zM24 32h2v1h-2zM27 32h3v1h-3zM31 32h1v1h-1z"/></symbol>
+  </defs>
+</svg>
+
+<main class="page">
+
+  <div class="bar">
+    <button class="qr-btn" type="button" id="open-qr-top"><svg class="i"><use href="#i-qr"/></svg>QR code</button>
+  </div>
+
+  <header class="id">
+    <img src="/assets/images/logo-160.png" alt="Durham Web Design logo" width="104" height="104">
+    <div class="eyebrow">Durham Region, Ontario</div>
+    <h1>Durham Web Design</h1>
+    <p class="lead">Websites that load fast and bring in local customers.</p>
+    <p class="who"><b>Dane Watts</b> · Developer</p>
+  </header>
+
+  <section class="group" aria-labelledby="g-start">
+    <h2 id="g-start">Start here</h2>
+    <a class="link cta" href="/#contact">
+      <span class="chip"><svg class="i"><use href="#i-quote"/></svg></span>
+      <span class="txt"><b>Get a free quote</b><span class="sub">Tell me about your project</span></span>
+      <svg class="i go"><use href="#i-arrow"/></svg>
+    </a>
+    <a class="link" href="/audit/">
+      <span class="chip"><svg class="i"><use href="#i-gauge"/></svg></span>
+      <span class="txt"><b>Free website check</b><span class="sub">Results in about 20 seconds</span></span>
+      <svg class="i go"><use href="#i-arrow"/></svg>
+    </a>
+    <a class="link" href="https://calendar.app.google/nbZSc4PuUv6BXNGJ7" target="_blank" rel="noopener noreferrer">
+      <span class="chip"><svg class="i"><use href="#i-cal"/></svg></span>
+      <span class="txt"><b>Book a call</b><span class="sub">Pick a time on my calendar</span></span>
+      <svg class="i go"><use href="#i-arrow"/></svg>
+    </a>
+  </section>
+
+  <section class="group" aria-labelledby="g-reach">
+    <h2 id="g-reach">Reach me</h2>
+    <a class="link" href="tel:+12899289013">
+      <span class="chip"><svg class="i"><use href="#i-phone"/></svg></span>
+      <span class="txt"><b>Call</b><span class="sub">(289) 928-9013</span></span>
+      <svg class="i go"><use href="#i-arrow"/></svg>
+    </a>
+    <a class="link" href="mailto:epicexpressions2021@gmail.com">
+      <span class="chip"><svg class="i"><use href="#i-mail"/></svg></span>
+      <span class="txt"><b>Email</b><span class="sub">epicexpressions2021@gmail.com</span></span>
+      <svg class="i go"><use href="#i-arrow"/></svg>
+    </a>
+  </section>
+
+  <section class="group" aria-labelledby="g-look">
+    <h2 id="g-look">Look around</h2>
+    <div class="tiles">
+      <a class="tile" href="/#work"><svg class="i"><use href="#i-layout"/></svg>My work</a>
+      <a class="tile" href="/#pricing"><svg class="i"><use href="#i-dollar"/></svg>Pricing</a>
+      <a class="tile" href="https://danewatts.com" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-user"/></svg>About Dane</a>
+      <a class="tile" href="https://facebook.com/durhamwebdesign" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-people"/></svg>Facebook</a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-client">
+    <h2 id="g-client">Already a client</h2>
+    <div class="tiles">
+      <a class="tile" href="/support/"><svg class="i"><use href="#i-help"/></svg>Support</a>
+      <a class="tile" href="https://billing.stripe.com/p/login/dRm3cveMn0wIfMi17rd7q00" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-card"/></svg>Billing</a>
+      <a class="tile wide" href="https://g.page/r/CSfgP1VMcxkOEBM/review" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-star"/></svg>Leave a Google review</a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g-scan">
+    <h2 id="g-scan">Scan to open</h2>
+    <div class="qr-card">
+      <div class="qr-plate"><svg role="img" aria-label="QR code that opens durhamweb.design/links"><use href="#qr"/></svg></div>
+      <p>Opens <b>durhamweb.design/links</b></p>
+      <button class="ghost" type="button" id="open-qr-card">Show full screen</button>
+    </div>
+  </section>
+
+  <p class="areas">Oshawa · Whitby · Ajax · Pickering · Bowmanville · Courtice · Brooklin</p>
+
+  <footer>© 2026 Durham Web Design · A service of Epic Expressions · <a href="/privacy/">Privacy</a></footer>
+
+</main>
+
+<dialog class="scan" id="scan" aria-labelledby="scan-title">
+  <div class="scan-inner">
+    <h2 id="scan-title">Durham Web Design</h2>
+    <div class="qr-plate"><svg role="img" aria-label="QR code that opens durhamweb.design/links"><use href="#qr"/></svg></div>
+    <p>Point your camera at the code.<br>It opens <b>durhamweb.design/links</b></p>
+    <button class="ghost" type="button" id="close-qr">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('scan');
+  function open() { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.getElementById('open-qr-top').addEventListener('click', open);
+  document.getElementById('open-qr-card').addEventListener('click', open);
+  document.getElementById('close-qr').addEventListener('click', close);
+})();
+</script>
+</body>
+</html>
