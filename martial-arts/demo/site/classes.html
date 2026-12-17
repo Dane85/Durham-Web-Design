@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Classes and timetable | Your Gym Name (demo)</title>
+<meta name="description" content="Sample timetable for kids, teens and adults. Filter by group and class type.">
+<meta name="theme-color" content="#120F0B">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/demo.css">
+<script src="../assets/data.js"></script>
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice">
+  <div class="wrap">
+    <p class="demo-banner__text"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Demo. Sample data. Nothing is sent or saved outside this browser.</p>
+    <span class="demo-banner__mode" data-demo-mode hidden></span>
+    <span class="demo-banner__actions"><button type="button" data-demo-reset>Reset demo</button><a href="../index.html">Demo start</a><a href="../../">About this demo</a></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h20M13 15l-4 10M19 15l4 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="12" width="6" height="6" rx="1.5" fill="currentColor"/></svg><span>Your Gym Name</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg><span data-label>Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul><li><a href="index.html">Home</a></li><li><a href="classes.html" aria-current="page">Classes</a></li><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="grading.html">Grading &amp; events</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <a class="btn btn-sm" href="trial.html">Book a free trial</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head" aria-labelledby="page-h">
+  <div class="wrap reveal">
+    <p class="kicker">Classes</p>
+    <h1 id="page-h">Classes and timetable</h1>
+    <p class="lead">Pick a group to see the classes for you. Every class is open to beginners.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tt-h">
+  <div class="wrap">
+    <h2 id="tt-h">Timetable <span class="sample-chip">Sample</span></h2>
+    <div class="filter-bar">
+      <div>
+        <p class="label" id="group-label"><strong>Who is training?</strong></p>
+        <div class="filters" role="group" aria-labelledby="group-label">
+          <button type="button" data-filter-group="all" aria-pressed="true">All</button>
+          <button type="button" data-filter-group="kids" aria-pressed="false"><span aria-hidden="true">&#9679;</span> Kids</button>
+          <button type="button" data-filter-group="teens" aria-pressed="false"><span aria-hidden="true">&#9650;</span> Teens</button>
+          <button type="button" data-filter-group="adults" aria-pressed="false"><span aria-hidden="true">&#9632;</span> Adults</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="filter-discipline">Class type</label>
+        <select id="filter-discipline"><option value="all">All class types</option><option value="judo">Judo</option><option value="bjj">Jiu-jitsu</option><option value="kickboxing">Kickboxing</option><option value="muay-thai">Muay Thai</option><option value="boxing">Boxing</option></select>
+      </div>
+    </div>
+    <p class="result-count" data-result-count role="status" aria-live="polite"></p>
+    <div class="table-wrap" data-render="timetable">
+      <table class="table table-stack">
+        <caption class="sr-only">Sample weekly timetable</caption>
+        <thead><tr><th scope="col">Class</th><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Coach</th><th scope="col"><span class="sr-only">Book</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <noscript><p class="note">Turn on JavaScript to see the sample timetable.</p></noscript>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="like-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2 id="like-h">What each class is like</h2>
+        <p class="lead">Coaches keep every class safe and friendly. You never have to spar to train here.</p>
+      </div>
+    </div>
+    <div class="grid grid-2">
+    <article class="card card-media reveal" id="judo">
+      <img src="../assets/img/judo-2-800.jpg" srcset="../assets/img/judo-2-800.jpg 800w, ../assets/img/judo-2-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1068" alt="Two judo students kneel and face each other on the mat before practice." loading="lazy" decoding="async">
+      <div class="card-body">
+        <h3>Judo</h3>
+        <p>Classes start with safe falling (ukemi), then grips, throws and pins. Partners take turns, and you never throw harder than your partner can handle.</p>
+        <p class="muted"><strong>Bring:</strong> A judo uniform (gi) if you have one. Loose sportswear is fine for a trial.</p>
+        <a class="link-arrow" href="trial.html?discipline=judo">Try judo for free</a>
+      </div>
+    </article>
+    <article class="card card-media reveal" id="bjj">
+      <img src="../assets/img/bjj-3-800.jpg" srcset="../assets/img/bjj-3-800.jpg 800w, ../assets/img/bjj-3-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1066" alt="Two jiu-jitsu students in gis grip each other on the mat." loading="lazy" decoding="async">
+      <div class="card-body">
+        <h3>Jiu-jitsu</h3>
+        <p>You learn positions, escapes and holds on the ground. Rolling (live practice) is always at a pace both partners agree on.</p>
+        <p class="muted"><strong>Bring:</strong> A gi if you have one, or a T-shirt and shorts with no zips or pockets.</p>
+        <a class="link-arrow" href="trial.html?discipline=bjj">Try jiu-jitsu for free</a>
+      </div>
+    </article>
+    <article class="card card-media reveal" id="kickboxing">
+      <img src="../assets/img/kickboxing-1-800.jpg" srcset="../assets/img/kickboxing-1-800.jpg 800w, ../assets/img/kickboxing-1-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1068" alt="Two kickboxers spar in a dim gym while one throws a high kick." loading="lazy" decoding="async">
+      <div class="card-body">
+        <h3>Kickboxing</h3>
+        <p>Warm-up, then combinations on pads and bags. Light sparring is for adults who choose it, never required.</p>
+        <p class="muted"><strong>Bring:</strong> Sportswear and water. We lend gloves for your trial.</p>
+        <a class="link-arrow" href="trial.html?discipline=kickboxing">Try kickboxing for free</a>
+      </div>
+    </article>
+    <article class="card card-media reveal" id="muay-thai">
+      <img src="../assets/img/muay-thai-2-800.jpg" srcset="../assets/img/muay-thai-2-800.jpg 800w, ../assets/img/muay-thai-2-1600.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" width="1200" height="1333" alt="A man in Muay Thai shorts drives a knee into a heavy bag." loading="lazy" decoding="async">
+      <div class="card-body">
+        <h3>Muay Thai</h3>
+        <p>Footwork, teeps, kicks and knees on pads, with a coach watching your form. Elbows are taught slowly and only on pads.</p>
+        <p class="muted"><strong>Bring:</strong> Sportswear and water. Shin guards and gloves can be borrowed for a trial.</p>
+        <a class="link-arrow" href="trial.html?discipline=muay-thai">Try Muay Thai for free</a>
+      </div>
+    </article>
+    <article class="card card-media reveal" id="boxing">
+      <img src="../assets/img/boxing-3-800.jpg" srcset="../assets/img/boxing-3-800.jpg 800w, ../assets/img/boxing-3-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1066" alt="A man in hand wraps shadow boxes beside heavy bags." loading="lazy" decoding="async">
+      <div class="card-body">
+        <h3>Boxing</h3>
+        <p>Skipping, shadow boxing, bag rounds and partner drills. Sparring is optional and supervised.</p>
+        <p class="muted"><strong>Bring:</strong> Sportswear and water. Bring hand wraps if you have them.</p>
+        <a class="link-arrow" href="trial.html?discipline=boxing">Try boxing for free</a>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2 id="cta-h">Try a class for free</h2>
+        <p>Pick a class, tell us who is training, and we will save you a spot. No experience needed.</p>
+      </div>
+      <a class="btn" href="trial.html">Book a free trial</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h20M13 15l-4 10M19 15l4 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="12" width="6" height="6" rx="1.5" fill="currentColor"/></svg><span>Your Gym Name</span></p>
+        <p>123 Sample Street, Your Town<br><a href="tel:+19055550100">905-555-0100</a></p>
+        <p class="small">Your Gym Name is a placeholder. The address, phone number, people, classes and dates are samples.</p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <ul><li><a href="index.html">Home</a></li><li><a href="classes.html">Classes</a></li><li><a href="about.html">About</a></li><li><a href="news.html">News</a></li><li><a href="grading.html">Grading &amp; events</a></li><li><a href="contact.html">Contact</a></li><li><a href="trial.html">Free trial</a></li></ul>
+      </div>
+      <div>
+        <h2>About this demo</h2>
+        <ul>
+          <li><a href="credits.html">Photo credits</a></li>
+          <li><a href="../index.html">Demo start page</a></li>
+          <li><a href="../app/index.html">Owner tools</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <p>Demo by Durham Web Design</p>
+      <p><a href="credits.html">Photo credits</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

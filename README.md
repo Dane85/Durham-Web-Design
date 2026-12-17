@@ -1,12 +1,13 @@
 # Durham Web Design - Official Agency Flagship
 
-> Ultra-fast, bespoke web development and managed Canadian cloud hosting engineered for businesses across Durham Region, Ontario.
+> Ultra-fast, bespoke web development and managed cloud hosting engineered for businesses across Durham Region, Ontario.
 
 - 🚀 **Live Website**: [https://durhamweb.design](https://durhamweb.design) (also [https://www.durhamweb.design](https://www.durhamweb.design))
 - 📜 **Proposal Closer**: [https://durhamweb.design/proposal/](https://durhamweb.design/proposal/)
 - ⚡ **Free Speed Audit**: [https://durhamweb.design/audit](https://durhamweb.design/audit)
 - 🔗 **Links Page (with QR code)**: [https://durhamweb.design/links/](https://durhamweb.design/links/)
 - 📁 **Case Study (GMSRA)**: [https://durhamweb.design/work/gmsra/](https://durhamweb.design/work/gmsra/)
+- 🥋 **Martial Arts Gyms (with demo)**: [https://durhamweb.design/martial-arts/](https://durhamweb.design/martial-arts/) (v2.3.0)
 - 📊 **Teardown PDF Engine**: [https://durhamweb.design/teardowns/](https://durhamweb.design/teardowns/)
 - 🖥️ **Operations HUD**: [https://ops.durhamweb.design](https://ops.durhamweb.design)
 
@@ -39,6 +40,14 @@ Built on dedicated **Epic Expressions** cloud infrastructure (Hetzner Ashburn No
 
 ---
 
+## 🥋 Martial Arts Page (v2.3.0)
+
+- `martial-arts/index.html` is the page for martial arts gym owners; it is linked from the home page menu ("Martial arts"). Its screenshots live in `martial-arts/img/`.
+- `martial-arts/demo/` is a **copy** of the demo master in the Epic Expressions Drive folder (`Martial Arts Gym Demo/`). Change the master first, then copy it here again (leave out its `README.md`).
+- The demo is a made-up gym with sample data. It saves only to the visitor's own browser (localStorage), makes no outside requests, and has no inline scripts, inline styles or inline handlers, so it fits the site's CSP. Every demo page carries `noindex, nofollow`, and the demo is not in `sitemap.xml`.
+
+---
+
 ## 🚀 Deployment Instructions
 
 ### 1. Git Workflow
@@ -49,7 +58,7 @@ git push origin main
 ```
 
 ### 2. Live VPS Synchronization
-The production server polls changes automatically every 2 minutes. To manually trigger instant synchronization:
+The production server pulls `main` automatically every 15 minutes (cron line read on the server 2026-12-15). To manually trigger instant synchronization:
 ```powershell
 ssh root@5.161.161.222 "git -C /var/www/durhamwebdesign pull origin main && nginx -s reload"
 ```

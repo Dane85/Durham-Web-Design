@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard | Owner tools | Gym demo</title>
+<meta name="description" content="Owner dashboard for the gym demo: at-a-glance numbers and editors for the website news, photos and timetable.">
+<meta name="theme-color" content="#120F0B">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/demo.css">
+<link rel="stylesheet" href="../assets/app.css">
+<script src="../assets/data.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-tool="dashboard">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice">
+  <div class="wrap">
+    <p class="demo-banner__text"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Demo. Sample data. Nothing is sent or saved outside this browser.</p>
+    <span class="demo-banner__mode" data-demo-mode hidden></span>
+    <span class="demo-banner__actions"><button type="button" data-demo-reset>Reset demo</button><a href="../index.html">Demo start</a><a href="../../">About this demo</a></span>
+  </div>
+</div>
+<header class="site-header app-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h20M13 15l-4 10M19 15l4 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="12" width="6" height="6" rx="1.5" fill="currentColor"/></svg><span>Your Gym Name</span><span class="app-badge">Owner tools</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg><span data-label>Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Owner tools">
+      <ul><li><a href="index.html" aria-current="page">Dashboard</a></li><li><a href="leads.html">Lead inbox <span class="nav-count" data-new-count></span></a></li><li><a href="checkin.html">Check-in</a></li><li><a href="belts.html">Belt progress</a></li><li><a href="payments.html">Payments</a></li></ul>
+      <a class="btn btn-sm" href="../site/index.html">Gym website</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="tool-head" aria-labelledby="page-h">
+  <div class="wrap">
+    <p class="kicker">Owner tools <span class="sample-chip">Sample data</span></p>
+    <h1 id="page-h">Owner dashboard</h1>
+    <p class="lead">Your gym at a glance. Anything you change here shows on the gym website straight away (in this browser).</p>
+  </div>
+</section>
+<noscript><div class="wrap"><p class="note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>The owner tools need JavaScript. Turn it on to try them.</span></p></div></noscript>
+<section class="tool-section" aria-label="At a glance">
+  <div class="wrap">
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+<section class="tool-section" aria-label="Needs you today">
+  <div class="wrap grid grid-2">
+    <div>
+      <div class="panel-head"><h2 class="h-sm" id="new-leads-h">New trial requests</h2><a class="link-arrow" href="leads.html">Lead inbox</a></div>
+      <ul class="rows" id="new-leads" aria-labelledby="new-leads-h"></ul>
+    </div>
+    <div>
+      <div class="panel-head"><h2 class="h-sm" id="check-on-h">Members to check on</h2><p class="muted small">Not in for 2 weeks or more</p></div>
+      <ul class="rows" id="check-on" aria-labelledby="check-on-h"></ul>
+    </div>
+  </div>
+</section>
+<section class="tool-section" aria-labelledby="web-h">
+  <div class="wrap">
+    <div class="panel-head">
+      <div>
+        <h2 id="web-h">Edit your website</h2>
+        <p class="muted">Three things you look after yourself. No web designer needed for these.</p>
+      </div>
+      <a class="link-arrow" href="../site/index.html">Open the gym website</a>
+    </div>
+    <ul class="jump" aria-label="Jump to">
+      <li><a href="#news-h">Website news</a></li>
+      <li><a href="#photos-h">Gallery photos</a></li>
+      <li><a href="#classes-h">Timetable</a></li>
+    </ul>
+  </div>
+</section>
+<section class="tool-section" aria-labelledby="news-h">
+  <div class="wrap">
+    <div class="panel-head">
+      <div><h2 class="h-sm" id="news-h" tabindex="-1">Website news</h2><p class="muted small">Posts show on the News page and the newest three on Home.</p></div>
+      <a class="link-arrow" href="../site/news.html">See the News page</a>
+    </div>
+    <div class="editor">
+      <div>
+        <h3 class="sr-only" id="news-list-h" tabindex="-1">Posts</h3>
+        <p class="result-count" id="news-count"></p>
+        <ul class="rows" id="news-list" aria-labelledby="news-list-h"></ul>
+      </div>
+      <div class="card">
+        <h3 id="news-form-title">Add a post</h3>
+        <form id="news-form" class="form" novalidate aria-labelledby="news-form-title">
+          <div class="field">
+            <label for="news-title">Title</label>
+            <input id="news-title" name="title" type="text" autocomplete="off" maxlength="90" required>
+          </div>
+          <div class="field">
+            <label for="news-date">Date</label>
+            <input id="news-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="news-photo">Photo</label>
+            <select id="news-photo" name="photo"></select>
+            <img id="news-photo-preview" class="photo-preview" src="../assets/img/judo-1-800.jpg" alt="" width="260" height="195" decoding="async">
+          </div>
+          <div class="field">
+            <label for="news-body">Post</label>
+            <textarea id="news-body" name="body" rows="5" autocomplete="off" aria-describedby="news-body-hint"></textarea>
+            <p class="field-hint" id="news-body-hint">Short and plain works best. Two or three sentences.</p>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="news-submit">Post to the website</button>
+            <button type="button" class="btn btn-quiet" id="news-cancel" hidden>Cancel edit</button>
+          </div>
+          <p class="form-status" id="news-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tool-section" aria-labelledby="photos-h">
+  <div class="wrap">
+    <div class="panel-head">
+      <div><h2 class="h-sm" id="photos-h" tabindex="-1">Gallery photos</h2><p class="muted small" id="photo-count" role="status"></p></div>
+      <div class="actions"><button type="button" class="btn btn-sm btn-quiet" id="photo-all">Show all photos</button><a class="link-arrow" href="../site/news.html#gal-h">See the gallery</a></div>
+    </div>
+    <fieldset>
+      <legend>Tick the photos to show in the website gallery</legend>
+      <ul class="photo-pick" id="photo-pick"></ul>
+    </fieldset>
+    <p class="muted small mt">Demo: you choose from the gym's existing photos. A real version would also let you upload new ones.</p>
+  </div>
+</section>
+<section class="tool-section" aria-labelledby="classes-h">
+  <div class="wrap">
+    <div class="panel-head">
+      <div><h2 class="h-sm" id="classes-h" tabindex="-1">Timetable</h2><p class="muted small">Classes show on the Classes page, on Home and in the trial form.</p></div>
+      <a class="link-arrow" href="../site/classes.html">See the timetable</a>
+    </div>
+    <div class="editor">
+      <div>
+        <h3 class="sr-only" id="class-list-h" tabindex="-1">Classes</h3>
+        <p class="result-count" id="class-count"></p>
+        <ul class="rows" id="class-list" aria-labelledby="class-list-h"></ul>
+      </div>
+      <div class="card">
+        <h3 id="class-form-title">Add a class</h3>
+        <form id="class-form" class="form" novalidate aria-labelledby="class-form-title">
+          <div class="field">
+            <label for="class-name">Class name</label>
+            <input id="class-name" name="name" type="text" autocomplete="off" maxlength="60" required>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="class-day">Day</label><select id="class-day" name="day"></select></div>
+            <div class="field"><label for="class-time">Start time</label><input id="class-time" name="time" type="time" step="300" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="class-duration">Length</label><select id="class-duration" name="duration"></select></div>
+            <div class="field"><label for="class-group">Group</label><select id="class-group" name="group"></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="class-discipline">Class type</label><select id="class-discipline" name="discipline"></select></div>
+            <div class="field"><label for="class-coach">Coach</label><select id="class-coach" name="coach"></select></div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn" id="class-submit">Add to the timetable</button>
+            <button type="button" class="btn btn-quiet" id="class-cancel" hidden>Cancel edit</button>
+          </div>
+          <p class="form-status" id="class-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h20M13 15l-4 10M19 15l4 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="12" width="6" height="6" rx="1.5" fill="currentColor"/></svg><span>Your Gym Name</span></p>
+        <p class="small">Owner tools demo. Sample people and data only. Changes stay in this browser until you press Reset demo.</p>
+      </div>
+      <div>
+        <h2>Owner tools</h2>
+        <ul><li><a href="index.html">Dashboard</a></li><li><a href="leads.html">Lead inbox</a></li><li><a href="checkin.html">Check-in</a></li><li><a href="belts.html">Belt progress</a></li><li><a href="payments.html">Payments</a></li></ul>
+      </div>
+      <div>
+        <h2>About this demo</h2>
+        <ul>
+          <li><a href="../site/index.html">Gym website</a></li>
+          <li><a href="../index.html">Demo start page</a></li>
+          <li><a href="../site/credits.html">Photo credits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <p>Demo by Durham Web Design</p>
+      <p><a href="../site/credits.html">Photo credits</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

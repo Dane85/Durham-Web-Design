@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Websites for Martial Arts Gyms | Durham Web Design</title>
+  <meta name="description" content="A website and simple owner tools for martial arts gyms in Durham Region: timetable, free trial form, lead inbox, tablet check-in, belt progress and more. Try the demo.">
+  <link rel="canonical" href="https://durhamweb.design/martial-arts/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Websites for Martial Arts Gyms | Durham Web Design">
+  <meta property="og:description" content="A website and simple owner tools for martial arts gyms. Click through a demo gym with sample data.">
+  <meta property="og:url" content="https://durhamweb.design/martial-arts/">
+  <meta property="og:image" content="https://durhamweb.design/martial-arts/img/martial-arts-demo-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The demo gym website: the headline Strong bodies. Calm minds. beside a kickboxing photo.">
+  <link rel="icon" type="image/png" href="/assets/images/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-33S0Z7WYRG"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-33S0Z7WYRG');</script>
+  <script>(function(){try{var t=localStorage.getItem('dwd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Websites and owner tools for martial arts gyms",
+    "serviceType": "Web design",
+    "url": "https://durhamweb.design/martial-arts/",
+    "areaServed": "Durham Region, Ontario",
+    "provider": { "@type": "ProfessionalService", "name": "Durham Web Design", "url": "https://durhamweb.design/" }
+  }
+  </script>
+  <style>
+    /* Martial arts page. Brand tokens only (site.css). The screenshots are of the demo, which has its own dark warm look. */
+    .ma-hero .lead { max-width: 56ch; }
+    .ma-hero .hero-ctas { margin-top: 28px; }
+    .ma-note { margin: 16px 0 0; font-size: .92rem; color: var(--muted); }
+    .ma-show { position: relative; margin: clamp(36px, 6vw, 64px) auto 0; max-width: 1040px; padding-bottom: clamp(28px, 5vw, 56px); }
+    .ma-screen { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #120f0b; box-shadow: var(--shadow-lg), 0 40px 90px -50px color-mix(in srgb, var(--brand-b) 70%, transparent); }
+    .ma-screen .bar { display: flex; gap: 7px; align-items: center; height: 30px; padding: 0 14px; background: #1c1813; border-bottom: 1px solid #3b3226; }
+    .ma-screen .bar i { width: 10px; height: 10px; border-radius: 50%; background: #4a4033; }
+    .ma-screen img { width: 100%; height: auto; }
+    .ma-phone { position: absolute; right: clamp(-8px, 2vw, 28px); bottom: 0; width: clamp(118px, 22%, 220px); margin: 0; border-radius: 26px; overflow: hidden; border: 6px solid #1c1813; background: #120f0b; box-shadow: var(--shadow-lg), 0 30px 60px -30px rgba(0,0,0,.6); }
+    .ma-phone img { width: 100%; height: auto; }
+    .ma-show figcaption.cap { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+    @media (prefers-reduced-motion: no-preference) {
+      .ma-phone { animation: ma-float 7s ease-in-out infinite; }
+      @keyframes ma-float { 50% { transform: translateY(-10px); } }
+    }
+
+    .ma-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: part; }
+    .ma-part { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+    .ma-part:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .ma-part img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; background: #120f0b; border-bottom: 1px solid var(--line); }
+    .ma-part-body { padding: 22px 24px 26px; }
+    .ma-part h3 { display: flex; align-items: center; gap: 12px; font-size: 1.22rem; margin-bottom: 8px; }
+    .ma-part h3::before {
+      counter-increment: part; content: "0" counter(part);
+      flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+      border: 2px solid var(--accent); font: 800 .82rem/1 var(--font-display); color: var(--ink);
+    }
+    .ma-part p { margin: 0; color: var(--ink-2); font-size: .98rem; }
+
+    .ma-try { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+    .ma-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+    .ma-steps li { position: relative; padding: 18px 20px 18px 70px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink-2); }
+    .ma-steps li::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 18px; top: 50%; margin-top: -18px; width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--ink); color: var(--bg); font: 800 1rem/1 var(--font-display);
+    }
+    .ma-steps b { color: var(--ink); }
+
+    .ma-dane { display: flex; align-items: center; gap: clamp(20px, 4vw, 36px); max-width: 860px; margin: 0 auto; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
+    .ma-dane img { flex: none; width: clamp(96px, 16vw, 140px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px color-mix(in srgb, var(--brand-a) 45%, transparent); }
+    .ma-dane h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: .4em; }
+    .ma-dane p { margin: 0; color: var(--ink-2); }
+
+    .ma-cta { text-align: center; max-width: 680px; margin: 0 auto; }
+    .ma-cta .hero-ctas { justify-content: center; margin-top: 26px; }
+    .ma-small { margin-top: 26px; font-size: .9rem; color: var(--muted); }
+    .ma-alt { background: var(--bg-alt); }
+    .ma-sec { padding: clamp(64px, 9vw, 112px) 0; }
+
+    @media (max-width: 1020px) { .ma-parts { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 860px) { .ma-try { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) {
+      .ma-parts { grid-template-columns: 1fr; }
+      .ma-dane { flex-direction: column; text-align: center; }
+      .ma-steps li { padding-left: 64px; }
+    }
+  </style>
+</head>
+<body class="no-js">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  </defs></svg>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Durham Web Design home"><img src="/assets/images/logo-160.png" alt="" width="40" height="40"><span>Durham Web Design</span></a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme"><svg class="theme-moon"><use href="#i-moon"/></svg><svg class="theme-sun"><use href="#i-sun"/></svg></button>
+        <a class="btn btn-ghost" href="/" style="min-height:44px">Main site</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero ma-hero">
+      <div class="wrap">
+        <div class="eyebrow">Martial arts gyms</div>
+        <h1>A website and front desk for your gym.</h1>
+        <p class="lead">I build websites and simple tools for martial arts gyms. Click through the demo to see how it all fits together.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/martial-arts/demo/index.html">Try the demo <svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="/#contact">Talk to me about your gym</a>
+        </div>
+        <p class="ma-note">The demo is a made-up gym with sample data. Nothing you type in it is sent anywhere.</p>
+
+        <figure class="ma-show reveal">
+          <div class="ma-screen">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/martial-arts/img/gym-website-1280.webp" srcset="/martial-arts/img/gym-website-800.webp 800w, /martial-arts/img/gym-website-1280.webp 1280w" sizes="(max-width: 1088px) calc(100vw - 48px), 1040px" width="1280" height="800" alt="The demo gym website on a laptop: a dark page with the headline Strong bodies. Calm minds., a Book a free trial button and a photo of two kickboxers sparring." fetchpriority="high" decoding="async">
+          </div>
+          <div class="ma-phone">
+            <img src="/martial-arts/img/gym-website-phone.webp" width="390" height="844" alt="The same demo gym website on a phone, with the menu folded into one button." decoding="async">
+          </div>
+          <figcaption class="sr-only">Screenshots of the demo gym website, with sample data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ma-sec ma-alt" aria-labelledby="parts-h">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">What's in the demo</div>
+          <h2 id="parts-h">Six parts that work together.</h2>
+        </div>
+        <ol class="ma-parts">
+          <li class="ma-part reveal">
+            <img src="/martial-arts/img/timetable.webp" width="800" height="500" loading="lazy" decoding="async" alt="Demo timetable with Kids, Teens and Adults filter buttons and a list of sample classes, days, times and coaches.">
+            <div class="ma-part-body"><h3>Gym website</h3><p>Your classes, a timetable visitors can filter, and a free trial form.</p></div>
+          </li>
+          <li class="ma-part reveal">
+            <img src="/martial-arts/img/lead-inbox.webp" width="800" height="500" loading="lazy" decoding="async" alt="Demo lead inbox: sample free trial requests in columns for New, Contacted and Trial booked, each with a button to move it to the next stage.">
+            <div class="ma-part-body"><h3>Lead inbox</h3><p>Every free trial request lands here, marked New. Move each one along as you follow up.</p></div>
+          </li>
+          <li class="ma-part reveal">
+            <img src="/martial-arts/img/check-in.webp" width="800" height="500" loading="lazy" decoding="async" alt="Demo tablet check-in screen saying Welcome, Maya!, with her orange belt, four stripes and her class.">
+            <div class="ma-part-body"><h3>Tablet check-in</h3><p>Members check themselves in on a tablet at the front desk.</p></div>
+          </li>
+          <li class="ma-part reveal">
+            <img src="/martial-arts/img/belt-progress.webp" width="800" height="500" loading="lazy" decoding="async" alt="Demo belt progress page listing sample members who are ready to promote, each with a belt name, stripes and Promote and Not yet buttons.">
+            <div class="ma-part-body"><h3>Belt progress</h3><p>Add stripes after class and see who is ready for their next belt.</p></div>
+          </li>
+          <li class="ma-part reveal">
+            <img src="/martial-arts/img/owner-dashboard.webp" width="800" height="500" loading="lazy" decoding="async" alt="Demo owner dashboard with four tiles: members, trial requests waiting, check-ins this week and payments needing a look.">
+            <div class="ma-part-body"><h3>Owner dashboard</h3><p>Members, new requests and check-ins at a glance. Post news and update the timetable.</p></div>
+          </li>
+          <li class="ma-part reveal">
+            <img src="/martial-arts/img/payment-status.webp" width="800" height="500" loading="lazy" decoding="async" alt="Demo payment status page marked view only, with counts of paid, due and failed, each shown with an icon and a word.">
+            <div class="ma-part-body"><h3>Payment status</h3><p>See who is paid, due or failed. View only: billing stays in your own billing system.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ma-sec" aria-labelledby="try-h">
+      <div class="wrap ma-try">
+        <div class="reveal">
+          <div class="eyebrow">Try this first</div>
+          <h2 id="try-h">Be the new student.</h2>
+          <div class="hero-ctas"><a class="btn btn-primary" href="/martial-arts/demo/index.html">Try the demo <svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+        <ol class="ma-steps reveal">
+          <li>On the gym website, <b>book a free trial</b>.</li>
+          <li>Open the <b>owner tools</b>. Your request is at the top of the lead inbox, marked New.</li>
+          <li>Press <b>Reset demo</b> at the top any time to start again.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ma-sec ma-alt" aria-labelledby="dane-h">
+      <div class="wrap">
+        <div class="ma-dane reveal">
+          <img src="/assets/images/dane-watts-320.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Dane Watts">
+          <div>
+            <h2 id="dane-h">Built by someone who trains.</h2>
+            <p>I'm Dane. I build websites for businesses in Durham Region, and I'm a Brazilian Jiu-Jitsu black belt who coaches on the mats.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ma-sec" aria-labelledby="cta-h">
+      <div class="wrap ma-cta reveal">
+        <h2 id="cta-h">Want something like this for your gym?</h2>
+        <p class="lead">Tell me about your gym and what you need. I'll reply, usually within one business day.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/#contact">Talk to me about your gym <svg class="arrow" width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="/martial-arts/demo/index.html">Try the demo</a>
+        </div>
+        <p class="ma-small">The demo gym, its people and its details are made up. Photos in the demo are stock photos from Pexels (<a href="/martial-arts/demo/site/credits.html">photo credits</a>).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="padding:32px 0">
+    <div class="wrap footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>&copy; <span id="year">2026</span> Durham Web Design &middot; Durham Region, Ontario &middot; <a href="tel:+12899289013">(289) 928-9013</a> &middot; <a href="https://facebook.com/durhamwebdesign" target="_blank" rel="noopener noreferrer">Facebook</a></span>
+      <span><a href="/#pricing">Pricing</a> &middot; <a href="/#contact">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/owner.js" defer></script>
+</body>
+</html>

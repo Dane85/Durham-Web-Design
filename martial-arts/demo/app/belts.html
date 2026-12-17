@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-CA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Belt progress | Owner tools | Gym demo</title>
+<meta name="description" content="Belt progress for the gym demo: belts, stripes and who is ready to promote.">
+<meta name="theme-color" content="#120F0B">
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/demo.css">
+<link rel="stylesheet" href="../assets/app.css">
+<script src="../assets/data.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-tool="belts">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-banner" role="region" aria-label="Demo notice">
+  <div class="wrap">
+    <p class="demo-banner__text"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Demo. Sample data. Nothing is sent or saved outside this browser.</p>
+    <span class="demo-banner__mode" data-demo-mode hidden></span>
+    <span class="demo-banner__actions"><button type="button" data-demo-reset>Reset demo</button><a href="../index.html">Demo start</a><a href="../../">About this demo</a></span>
+  </div>
+</div>
+<header class="site-header app-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h20M13 15l-4 10M19 15l4 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="12" width="6" height="6" rx="1.5" fill="currentColor"/></svg><span>Your Gym Name</span><span class="app-badge">Owner tools</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg><span data-label>Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Owner tools">
+      <ul><li><a href="index.html">Dashboard</a></li><li><a href="leads.html">Lead inbox <span class="nav-count" data-new-count></span></a></li><li><a href="checkin.html">Check-in</a></li><li><a href="belts.html" aria-current="page">Belt progress</a></li><li><a href="payments.html">Payments</a></li></ul>
+      <a class="btn btn-sm" href="../site/index.html">Gym website</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="tool-head" aria-labelledby="page-h">
+  <div class="wrap">
+    <p class="kicker">Owner tools <span class="sample-chip">Sample members</span></p>
+    <h1 id="page-h">Belt progress</h1>
+    <p class="lead">Every member's belt and stripes. Add a stripe after class, and promote members who are ready.</p>
+  </div>
+</section>
+<noscript><div class="wrap"><p class="note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>The owner tools need JavaScript. Turn it on to try them.</span></p></div></noscript>
+<section class="tool-section" aria-label="Filters">
+  <div class="wrap">
+    <div class="filter-bar">
+      <div class="field">
+        <span class="label" id="belt-group-l">Group</span>
+        <div class="filters" role="group" aria-labelledby="belt-group-l">
+          <button type="button" data-belt-group="all" aria-pressed="true">All</button>
+          <button type="button" data-belt-group="kids" aria-pressed="false">Kids</button>
+          <button type="button" data-belt-group="teens" aria-pressed="false">Teens</button>
+          <button type="button" data-belt-group="adults" aria-pressed="false">Adults</button>
+        </div>
+      </div>
+      <div class="field"><label for="belt-discipline">Class type</label><select id="belt-discipline"></select></div>
+      <div class="field"><label for="belt-show">Show</label><select id="belt-show"><option value="all">Everyone</option><option value="ready">Ready to promote only</option></select></div>
+    </div>
+  </div>
+</section>
+<section class="tool-section" aria-labelledby="ready-h">
+  <div class="wrap">
+    <div class="panel-head"><h2 class="h-sm" id="ready-h" tabindex="-1">Ready to promote</h2><p class="muted" id="ready-count"></p></div>
+    <ul class="ready-grid" id="ready-list" aria-labelledby="ready-h"></ul>
+  </div>
+</section>
+<section class="tool-section" aria-labelledby="belt-h">
+  <div class="wrap">
+    <div class="panel-head"><h2 class="h-sm" id="belt-h" tabindex="-1">All members</h2><p class="result-count" id="belt-result" role="status"></p></div>
+    <div class="table-wrap">
+      <table class="table table-stack">
+        <caption class="sr-only">Members with belt, stripes and classes attended</caption>
+        <thead><tr><th scope="col">Member</th><th scope="col">Group</th><th scope="col">Class type</th><th scope="col">Belt and stripes</th><th scope="col">Classes</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="belt-rows"></tbody>
+      </table>
+    </div>
+    <p class="muted small mt">Classes come from check-ins. Until you add a stripe in this demo, the count covers the last 14 days, which is all the sample data holds.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h20M13 15l-4 10M19 15l4 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="13" y="12" width="6" height="6" rx="1.5" fill="currentColor"/></svg><span>Your Gym Name</span></p>
+        <p class="small">Owner tools demo. Sample people and data only. Changes stay in this browser until you press Reset demo.</p>
+      </div>
+      <div>
+        <h2>Owner tools</h2>
+        <ul><li><a href="index.html">Dashboard</a></li><li><a href="leads.html">Lead inbox</a></li><li><a href="checkin.html">Check-in</a></li><li><a href="belts.html">Belt progress</a></li><li><a href="payments.html">Payments</a></li></ul>
+      </div>
+      <div>
+        <h2>About this demo</h2>
+        <ul>
+          <li><a href="../site/index.html">Gym website</a></li>
+          <li><a href="../index.html">Demo start page</a></li>
+          <li><a href="../site/credits.html">Photo credits</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <p>Demo by Durham Web Design</p>
+      <p><a href="../site/credits.html">Photo credits</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
