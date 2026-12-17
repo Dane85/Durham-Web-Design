@@ -3,7 +3,9 @@
 // and the links only appear after the server confirms the sign-in. The tools themselves check the sign-in again.
 (function () {
   if (!/(?:^|; )dwd_in=1(?:;|$)/.test(document.cookie)) return;
-  var LINKS = [['Inbox', '/ai/tools/#inbox'], ['Lead replies', '/ai/tools/#leads'], ['Proposals', '/ai/tools/#proposal'], ['Prospect check', '/ai/tools/#audit'], ['Status', '/ai/tools/#status']];
+  var LINKS = [['Inbox', '/ai/tools/#inbox'], ['Lead replies', '/ai/tools/#leads'], ['Proposals', '/ai/tools/#proposal'], ['Prospect check', '/ai/tools/#audit'], ['Status', '/ai/tools/#status'], ['Brand builder', 'https://claude.ai/artifact/GnyyBS1ZV3RkRaTUDi3fi9']];
+  // Links that leave the site open in a new tab.
+  function ext(a) { if (/^https:/.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; } }
   function post(body) {
     return fetch('/ai/tools.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) })
       .then(function (r) { return r.json(); });
@@ -31,7 +33,7 @@
       var d = document.createElement('details'); d.className = 'owner-menu';
       var s = document.createElement('summary'); s.textContent = 'My tools'; d.appendChild(s);
       var ul = document.createElement('ul');
-      LINKS.forEach(function (l) { var li = document.createElement('li'), a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; li.appendChild(a); ul.appendChild(li); });
+      LINKS.forEach(function (l) { var li = document.createElement('li'), a = document.createElement('a'); a.href = l[1]; a.textContent = l[0]; ext(a); li.appendChild(a); ul.appendChild(li); });
       var out = document.createElement('li'); out.className = 'sep';
       var oa = document.createElement('a'); oa.href = '#'; oa.textContent = 'Sign out'; oa.addEventListener('click', signOut); out.appendChild(oa); ul.appendChild(out);
       d.appendChild(ul);
@@ -43,7 +45,7 @@
     var mobile = document.getElementById('mobileNav');
     if (mobile) {
       LINKS.forEach(function (l) {
-        var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0] + ' ';
+        var a = document.createElement('a'); a.href = l[1]; ext(a); a.textContent = l[0] + ' ';
         var sp = document.createElement('span'); sp.textContent = '\u2192'; a.appendChild(sp);
         mobile.insertBefore(a, mobile.firstChild);
       });
