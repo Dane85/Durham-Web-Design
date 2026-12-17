@@ -5,6 +5,7 @@
 - 🚀 **Live Website**: [https://durhamweb.design](https://durhamweb.design) (also [https://www.durhamweb.design](https://www.durhamweb.design))
 - 📜 **Proposal Closer**: [https://durhamweb.design/proposal/](https://durhamweb.design/proposal/)
 - ⚡ **Free Speed Audit**: [https://durhamweb.design/audit](https://durhamweb.design/audit)
+- 🔗 **Links Page (with QR code)**: [https://durhamweb.design/links/](https://durhamweb.design/links/)
 - 📁 **Case Study (GMSRA)**: [https://durhamweb.design/work/gmsra/](https://durhamweb.design/work/gmsra/)
 - 📊 **Teardown PDF Engine**: [https://durhamweb.design/teardowns/](https://durhamweb.design/teardowns/)
 - 🖥️ **Operations HUD**: [https://ops.durhamweb.design](https://ops.durhamweb.design)
