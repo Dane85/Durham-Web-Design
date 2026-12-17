@@ -84,10 +84,13 @@ svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
 
 /* Who this is */
 .id { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-top: -8px; }
-.id img {
-  width: 104px; height: 104px; border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--line), 0 0 44px -6px var(--brand-a);
+/* Dane's photo and the logo, side by side; the logo overlaps the photo's dark edge */
+.faces { display: flex; align-items: center; justify-content: center; }
+.faces img {
+  width: 104px; height: 104px; border-radius: 50%; object-fit: cover; background: #05070b;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 44px -6px var(--brand-a);
 }
+.faces img + img { margin-left: -20px; position: relative; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 6px;
   font: 600 .72rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
@@ -213,7 +216,10 @@ dialog.scan::backdrop { background: var(--bg); }
   </div>
 
   <header class="id">
-    <img src="/assets/images/logo-160.png" alt="Durham Web Design logo" width="104" height="104">
+    <div class="faces">
+      <img src="/assets/images/dane-watts-320.jpg" alt="Dane Watts" width="104" height="104">
+      <img src="/assets/images/logo-160.png" alt="Durham Web Design logo" width="104" height="104">
+    </div>
     <div class="eyebrow">Durham Region, Ontario</div>
     <h1>Durham Web Design</h1>
     <p class="lead">Websites that load fast and bring in local customers.</p>
