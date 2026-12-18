@@ -340,6 +340,19 @@ section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
 .case-body ul { list-style: none; padding: 0; margin: 22px 0 28px; }
 .case-body li { display: flex; gap: 12px; padding: 10px 0; color: var(--ink-2); }
 .case-body li svg { width: 20px; height: 20px; color: var(--accent); flex: none; margin-top: 3px; }
+.case + .case { margin-top: clamp(24px, 4vw, 40px); }
+/* Martial arts demo card: the demo's own dark warm look, with a screenshot in place of the metrics. */
+.case-demo .case-visual {
+  background:
+    radial-gradient(420px 260px at 85% 10%, rgba(34,211,238,.22), transparent 70%),
+    linear-gradient(160deg, #1c1813, #120f0b 60%, #0b2a5b);
+}
+.case-demo .case-visual .kicker { color: #f3c98b; }
+.case-shot { display: block; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); transition: transform .3s ease; }
+.case-shot:hover, .case-shot:focus-visible { transform: translateY(-4px); }
+.case-shot img { display: block; width: 100%; height: auto; }
+.case-note { margin: 16px 0 0; font-size: .9rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .case-shot { transition: none; } .case-shot:hover, .case-shot:focus-visible { transform: none; } }
 
 /* ---------- Pricing ---------- */
 .pricing-wrap { background: var(--bg-alt); overflow: hidden; }
