@@ -133,7 +133,8 @@ section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
 .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { display: block; padding: 10px 14px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: .94rem; transition: background-color .2s ease, color .2s ease; }
 .nav-links a:hover { color: var(--ink); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-/* Six menu links (v2.3.0 added "Martial arts"): keep each on one line and tighten them on small laptops. */
+/* Six menu links (v2.3.0 added "Martial arts"): keep each on one line, tighten them on small laptops,
+   and switch to the phone menu below 1001px (was 960px) so the brand never touches "Services". */
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1100px) { .nav-links a { padding: 10px 9px; } }
 .nav-actions { display: flex; align-items: center; gap: 8px; }
@@ -153,7 +154,7 @@ section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
 .nav .btn { min-height: 44px; padding: 0 18px; font-size: .94rem; }
 .menu-btn { display: none; }
 .mobile-nav { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
   .nav-links, .nav .btn-cta { display: none; }
   .menu-btn { display: inline-grid; }
   .mobile-nav[data-open="true"] { display: block; }

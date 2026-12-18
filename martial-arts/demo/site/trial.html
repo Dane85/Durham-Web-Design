@@ -48,6 +48,7 @@
       <div>
         <div id="trial-intro">
           <p class="note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Demo: this form saves to this browser only. Nothing is sent to anyone.</span></p>
+          <noscript><p class="note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>This demo needs JavaScript. Turn it on to try the trial form.</span></p></noscript>
         </div>
         <div id="trial-errors" class="error-summary" tabindex="-1" role="alert" hidden>
           <h2>Please fix these to continue</h2>
@@ -94,7 +95,8 @@
             <label for="trial-message">Anything we should know? <span class="opt">(optional)</span></label>
             <textarea id="trial-message" name="message" autocomplete="off" rows="4"></textarea>
           </div>
-          <div><button type="submit" class="btn">Book a free trial</button></div>
+          <!-- Starts disabled so the form can never be sent with JavaScript off; site.js turns it on. -->
+          <div><button type="submit" class="btn" disabled>Book a free trial</button></div>
         </form>
 
         <div id="trial-done" class="confirm-panel" hidden>
@@ -111,7 +113,7 @@
       </div>
 
       <aside class="stack" aria-labelledby="next-h">
-        <figure class="photo-frame reveal"><img src="../assets/img/judo-1-800.jpg" srcset="../assets/img/judo-1-800.jpg 800w, ../assets/img/judo-1-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1068" alt="Two judo students in white and blue uniforms practise a hold on a yellow mat." loading="lazy" decoding="async"></figure>
+        <figure class="photo-frame reveal"><img src="../assets/img/judo-1-800.jpg" srcset="../assets/img/judo-1-800.jpg 800w, ../assets/img/judo-1-1600.jpg 1600w" sizes="(max-width: 700px) 100vw, 50vw" width="1600" height="1068" alt="Two adult judoka in white uniforms and black belts grip each other&#39;s jackets on a yellow mat." loading="lazy" decoding="async"></figure>
         <div class="card reveal">
           <h2 id="next-h">What happens next</h2>
           <ol>

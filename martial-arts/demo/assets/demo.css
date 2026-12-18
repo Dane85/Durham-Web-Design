@@ -154,6 +154,8 @@ strong, b { font-weight: 700; }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; min-width: 0; }
 .card h3 { margin-top: 0; }
+.card h3.mt { margin-top: 1.6rem; } /* .mt must win over the rule above (contact page: Hours under Phone) */
+.hours + .actions { margin-top: 1.4rem; }
 .card p:last-child { margin-bottom: 0; }
 .card-media { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .card-media > img, .card-media > .media { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }

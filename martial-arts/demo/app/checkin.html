@@ -47,6 +47,8 @@
           <label for="checkin-name">Type your name</label>
           <input id="checkin-name" name="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="checkin-hint" aria-controls="checkin-results">
         </div>
+        <!-- Default button for Enter. Disabled until app.js runs, so the search can never be sent with JavaScript off. -->
+        <button type="submit" id="checkin-go" hidden disabled>Find</button>
         <button type="button" class="btn btn-xl" id="checkin-scan"><svg class="qr-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Scan QR (demo)</button>
       </form>
       <p class="kiosk-hint" id="checkin-hint">Start typing, then tap your name. Try "Ava" or "Jordan". Scan QR (demo) checks in a sample member as if their card was scanned.</p>

@@ -239,6 +239,7 @@
     sel.innerHTML = D.photos.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(photoLabel(p)) + '</option>'; }).join('');
     sel.addEventListener('change', updatePhotoPreview);
     setNewsMode(null);
+    $('#news-submit').disabled = false; /* starts disabled in the HTML: no sending with JavaScript off */
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -389,6 +390,7 @@
     f['discipline'].innerHTML = D.disciplines.map(function (d) { return '<option value="' + d.id + '">' + esc(d.label) + '</option>'; }).join('');
     f['coach'].innerHTML = D.coaches.map(function (c) { return '<option value="' + esc(c.name) + '">' + esc(c.name) + '</option>'; }).join('');
     setClassMode(null);
+    $('#class-submit').disabled = false; /* starts disabled in the HTML: no sending with JavaScript off */
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -522,7 +524,7 @@
     if (name) toast(name + ' moved to ' + stage + '.');
   }
 
-  /* The messages the system WOULD send. Demo only: nothing is sent. */
+  /* Sample follow-up messages the gym could send, and when. Demo only: nothing is sent. */
   function followUps(l, s) {
     var first = firstName(l.name);
     var how = l.email ? 'Email' : 'Text message';
@@ -551,7 +553,7 @@
   }
 
   var STEP_WORDS = {
-    done: { icon: '✓', word: 'Would have gone out' },
+    done: { icon: '✓', word: 'Due by now' },
     next: { icon: '◷', word: 'Next up' },
     wait: { icon: '○', word: 'Waiting' },
     skip: { icon: '−', word: 'Not needed: you were already in touch' },
@@ -583,9 +585,9 @@
       '<form class="form-row" id="lead-stage-form" novalidate><div class="field"><label for="lead-stage">Move to stage</label><select id="lead-stage">' +
       D.leadStages.map(function (st) { return '<option value="' + esc(st) + '"' + (st === l.stage ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join('') +
       '</select></div><div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button type="submit" class="btn btn-sm">Move</button></div></form>' +
-      '<h3 class="mt">Auto follow-up</h3>' +
+      '<h3 class="mt">Follow-up messages you could send</h3>' +
       '<p class="note"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
-      '<span><strong>Demo: nothing is sent.</strong> These are the messages the system would send by ' + esc(fu.how.toLowerCase()) + ', and when. They follow the stage you set.</span></p>' +
+      '<span><strong>Demo: nothing is sent.</strong> These are sample messages you could send by ' + esc(fu.how.toLowerCase()) + ', and when to send each one. They follow the stage you set.</span></p>' +
       '<ol class="timeline">' + fu.steps.map(function (st) {
         var w = STEP_WORDS[st.state];
         return '<li class="is-' + st.state + '"><span class="dot" aria-hidden="true">' + w.icon + '</span>' +
@@ -764,6 +766,7 @@
   function initCheckin() {
     var input = $('#checkin-name');
     input.addEventListener('input', function () { renderResults(D.load()); });
+    $('#checkin-go').disabled = false; /* starts disabled in the HTML: no sending with JavaScript off */
     $('#checkin-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var list = renderResults(D.load());

@@ -81,7 +81,7 @@
   /* Photo catalogue. Files are in assets/img/<id>-800.jpg and -1600.jpg.
      w and h are the size of the large file. Credits: site/credits.html. */
   var photos = [
-    { id: 'judo-1', by: 'Kampus Production', source: 'Pexels', url: 'https://www.pexels.com/photo/man-and-woman-training-judo-6765021/', discipline: 'judo', w: 1600, h: 1068, alt: 'Two judo students in white and blue uniforms practise a hold on a yellow mat.' },
+    { id: 'judo-1', by: 'Kampus Production', source: 'Pexels', url: 'https://www.pexels.com/photo/men-grabbing-each-others-gi-6765016/', discipline: 'judo', w: 1600, h: 1068, alt: 'Two adult judoka in white uniforms and black belts grip each other\'s jackets on a yellow mat.' },
     { id: 'judo-2', by: 'Kampus Production', source: 'Pexels', url: 'https://www.pexels.com/photo/men-looking-at-each-other-while-kneeling-on-the-floor-6765107/', discipline: 'judo', w: 1600, h: 1068, alt: 'Two judo students kneel and face each other on the mat before practice.' },
     { id: 'bjj-1', by: 'RDNE Stock project', source: 'Pexels', url: 'https://www.pexels.com/photo/men-practising-martial-arts-at-the-gym-8611381/', discipline: 'bjj', w: 1600, h: 1066, alt: 'Two jiu-jitsu students in gis grapple on a black mat in a bright room.' },
     { id: 'bjj-2', by: 'RDNE Stock project', source: 'Pexels', url: 'https://www.pexels.com/photo/men-doing-martial-arts-8611251/', discipline: 'bjj', w: 1600, h: 1066, alt: 'A jiu-jitsu student works from guard while his partner keeps his posture.' },
@@ -93,7 +93,7 @@
     { id: 'boxing-1', by: 'Antoni Shkraba', source: 'Pexels', url: 'https://www.pexels.com/photo/a-man-doing-boxing-training-4398389/', discipline: 'boxing', w: 1600, h: 1066, alt: 'A boxer trains on his own in a dim gym.' },
     { id: 'boxing-2', by: 'Ron Lach', source: 'Pexels', url: 'https://www.pexels.com/photo/silhouette-of-person-in-boxing-gym-8736743/', discipline: 'boxing', w: 1600, h: 1066, alt: 'Silhouette of a boxer working a heavy bag by tall windows.' },
     { id: 'boxing-3', by: 'Los Muertos Crew', source: 'Pexels', url: 'https://www.pexels.com/photo/man-shadow-boxing-on-a-boxing-gym-8810062/', discipline: 'boxing', w: 1600, h: 1066, alt: 'A man in hand wraps shadow boxes beside heavy bags.' },
-    { id: 'boxing-4', by: 'ThisIsEngineering', source: 'Pexels', url: 'https://www.pexels.com/photo/men-boxing-in-gym-3912951/', discipline: 'boxing', w: 1600, h: 2398, alt: 'Boxers work heavy bags in a gym lit in blue and purple.' },
+    { id: 'boxing-4', by: 'Mikhail Nilov', source: 'Pexels', url: 'https://www.pexels.com/photo/woman-training-in-boxing-6740336/', discipline: 'boxing', w: 1600, h: 1068, alt: 'A coach steadies a heavy bag while a boxer in brown gloves trains.' },
     { id: 'training-1', by: 'Hera Permata S', source: 'Pexels', url: 'https://www.pexels.com/photo/martial-artist-kicking-a-heavy-bag-in-the-gym-40608836/', discipline: 'general', w: 1600, h: 1281, alt: 'A martial artist lands a round kick on a red standing bag.' }
   ];
 

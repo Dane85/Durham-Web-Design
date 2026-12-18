@@ -411,6 +411,8 @@
     if (picked) classSel.value = picked.id;
     groupSel.addEventListener('change', fillClasses);
     discSel.addEventListener('change', fillClasses);
+    /* The submit button starts disabled in the HTML so the form can't be sent with JavaScript off. */
+    $('button[type="submit"]', form).disabled = false;
 
     var summary = $('#trial-errors');
 
