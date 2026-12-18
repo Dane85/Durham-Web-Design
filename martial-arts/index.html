@@ -79,6 +79,27 @@
     .ma-dane img { flex: none; width: clamp(96px, 16vw, 140px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px color-mix(in srgb, var(--brand-a) 45%, transparent); }
     .ma-dane h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: .4em; }
     .ma-dane p { margin: 0; color: var(--ink-2); }
+    .ma-dane p + p { margin-top: .7em; }
+
+    /* Lineage: one vertical line, eight numbered nodes, oldest first. Dane's node has a text tag and a heavier outline (never colour alone). */
+    .ma-lineage-head { max-width: 760px; margin: 0 auto clamp(32px, 5vw, 48px); }
+    .ma-lineage-head p { color: var(--ink-2); margin: 0; }
+    .ma-lineage { list-style: none; margin: 0 auto; padding: 0; max-width: 760px; position: relative; counter-reset: lin; display: grid; gap: 18px; }
+    /* The line: one segment from each node down to the next, so it stops at Dane. */
+    .ma-lineage > li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 58px; bottom: -18px; width: 2px; background: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .ma-lineage > li { position: relative; padding-left: 64px; counter-increment: lin; }
+    .ma-lineage > li::before {
+      content: counter(lin); position: absolute; left: 0; top: 14px; width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--bg); border: 2px solid var(--accent);
+      font: 800 1rem/1 var(--font-display); color: var(--ink);
+    }
+    .ma-lin-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px 20px; }
+    .ma-lin-card h3 { font-size: 1.2rem; margin: 0 0 4px; }
+    .ma-lin-role { margin: 0 0 10px; font-size: .86rem; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+    .ma-lin-card p:last-child { margin: 0; color: var(--ink-2); }
+    .ma-lineage > li.is-you::before { background: var(--ink); color: var(--bg); border: 4px double var(--bg); box-shadow: 0 0 0 3px var(--ink); }
+    .ma-lineage > li.is-you .ma-lin-card { border: 3px solid var(--ink); box-shadow: var(--shadow-lg); }
+    .ma-here { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 
     .ma-cta { text-align: center; max-width: 680px; margin: 0 auto; }
     .ma-cta .hero-ctas { justify-content: center; margin-top: 26px; }
@@ -92,6 +113,11 @@
       .ma-parts { grid-template-columns: 1fr; }
       .ma-dane { flex-direction: column; text-align: center; }
       .ma-steps li { padding-left: 64px; }
+      .ma-lineage > li:not(:last-child)::after { left: 17px; top: 52px; }
+      .ma-dane p { text-align: left; }
+      .ma-lineage > li { padding-left: 52px; }
+      .ma-lineage > li::before { width: 36px; height: 36px; font-size: .9rem; top: 16px; }
+      .ma-lin-card { padding: 16px 18px 18px; }
     }
   </style>
 </head>
@@ -193,14 +219,60 @@
         <div class="ma-dane reveal">
           <img src="/assets/images/dane-watts-320.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Dane Watts">
           <div>
-            <h2 id="dane-h">Built by someone who trains.</h2>
-            <p>I'm Dane. I build websites for businesses in Durham Region, and I'm a Brazilian Jiu-Jitsu black belt who coaches on the mats.</p>
+            <h2 id="dane-h">About Dane</h2>
+            <p>Hi, I'm Dane. I run Durham Web Design here in Durham Region, and I design, build and host each site myself.</p>
+            <p>I'm also a 1st degree Brazilian Jiu-Jitsu black belt with more than 15 years on the mats, and I coach teammates as much as I train. Back in 2012 I took first place in my blue belt division at the Ontario Open.</p>
+            <p>So when I build a gym's site, I'm not guessing from the outside. You deal with me directly, from the first message to launch day.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="ma-sec" aria-labelledby="cta-h">
+    <section class="ma-sec" aria-labelledby="lineage-h">
+      <div class="wrap">
+        <div class="ma-lineage-head reveal">
+          <div class="eyebrow">Lineage</div>
+          <h2 id="lineage-h">Where Dane's jiu-jitsu comes from</h2>
+          <p>A lineage is the line of teachers a black belt comes from, each one learning from the one before. This is Dane's, in order, from the start to him.</p>
+        </div>
+        <ol class="ma-lineage" role="list">
+          <li class="reveal"><div class="ma-lin-card">
+            <h3>Mitsuyo Maeda</h3><p class="ma-lin-role">Japanese judo expert</p>
+            <p>Maeda trained in judo at the Kodokan in Japan. He later travelled through the Americas and settled in Brazil, where he taught judo. The Gracie family's history names him as Carlos Gracie's teacher.</p>
+          </div></li>
+          <li class="reveal"><div class="ma-lin-card">
+            <h3>Carlos Gracie</h3><p class="ma-lin-role">Gracie family patriarch</p>
+            <p>Carlos Gracie (1902 to 1994) is credited, with his brother Hélio, as one of the main developers of Brazilian jiu-jitsu. His family's history says he first learned from Maeda as a teenager.</p>
+          </div></li>
+          <li class="reveal"><div class="ma-lin-card">
+            <h3>Hélio Gracie</h3><p class="ma-lin-role">Carlos's younger brother</p>
+            <p>Hélio Gracie (1913 to 2009) is also credited as a founder of Brazilian jiu-jitsu. He adapted the techniques around leverage, so smaller, lighter people could hold their own against bigger ones. He taught Álvaro Barreto.</p>
+          </div></li>
+          <li class="reveal"><div class="ma-lin-card">
+            <h3>Álvaro Barreto</h3><p class="ma-lin-role">Rio de Janeiro master</p>
+            <p>Born in Rio de Janeiro in 1941, Álvaro Barreto began at the Gracie academy at age 10. In 1968 he opened the Corpo Quatro academy in Copacabana. He gave Sylvio Behring his black belt.</p>
+          </div></li>
+          <li class="reveal"><div class="ma-lin-card">
+            <h3>Sylvio Behring</h3><p class="ma-lin-role">Rio de Janeiro instructor</p>
+            <p>Sylvio Behring began training at age four in Rio de Janeiro and received his black belt from Álvaro Barreto. He has taught jiu-jitsu around the world, including in Canada, and he trained Shah Franco.</p>
+          </div></li>
+          <li class="reveal"><div class="ma-lin-card">
+            <h3>Shah Franco</h3><p class="ma-lin-role">Toronto instructor</p>
+            <p>Shah Franco is a Toronto martial arts instructor who trained under Sylvio Behring.</p>
+          </div></li>
+          <li class="reveal"><div class="ma-lin-card">
+            <h3>Justin Bruckmann</h3><p class="ma-lin-role">Dane's instructor</p>
+            <p>Justin Bruckmann fought professional MMA in Canada in the early 2000s, including a 2002 bout against Georges St-Pierre. He coaches jiu-jitsu, and he promoted Dane to black belt in December 2019.</p>
+          </div></li>
+          <li class="reveal is-you"><div class="ma-lin-card">
+            <h3>Dane Watts</h3><p class="ma-lin-role"><span class="ma-here">You are here</span></p>
+            <p>Dane received his 1st degree Brazilian Jiu-Jitsu black belt from Justin Bruckmann in December 2019. He coaches teammates on the mats as much as he trains.</p>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ma-sec ma-alt" aria-labelledby="cta-h">
       <div class="wrap ma-cta reveal">
         <h2 id="cta-h">Want something like this for your gym?</h2>
         <p class="lead">Tell me about your gym and what you need. I'll reply, usually within one business day.</p>
