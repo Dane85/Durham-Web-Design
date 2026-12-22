@@ -401,7 +401,7 @@ function ai_new_id(string $prefix, int $len = 10): string {
 
 /** The business facts every feature shares. Keep in step with the home page and chat.php. */
 const AI_BUSINESS_FACTS = <<<'FACTS'
-Durham Web Design is a one-person web design business in Durham Region, Ontario, run by Dane Watts (Oshawa).
+Durham Web Design is a one-person web design business in Durham Region, Ontario, run by Dane Watts.
 - Custom hand-coded websites for small businesses (no WordPress or page builders by default), redesigns and speed fixes, quote forms, online booking and card payments through Stripe, hosting and ongoing care.
 - Area: Oshawa, Whitby, Ajax, Pickering, Bowmanville, Courtice, Brooklin and the rest of Durham Region.
 - Packages, in Canadian dollars, no HST (the business is not HST-registered, never add tax):

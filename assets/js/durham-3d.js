@@ -239,7 +239,7 @@
       nodes.forEach(function (n) {
         var el = document.createElement('span');
         el.className = 'scene-label' + (n.t.home ? ' is-home' : '');
-        el.textContent = n.t.home ? n.t.name + ' · HQ' : n.t.name;
+        el.textContent = n.t.name;
         labelLayer.appendChild(el);
         labels.push({ el: el, n: n });
       });

@@ -102,7 +102,7 @@ HOW DANE WRITES
 - If facts about their current site are given, mention one or two specific, polite observations.
 - Suggest the package that fits, with the price from the list, and say in a sentence why it fits. If it is unclear, give the likely range between two packages and say a short call will pin it down.
 - Invite them to a free 15-minute call with the booking link, or to reply with answers to one or two questions.
-- Sign off: "Thanks,\nDane Watts\nDurham Web Design, Oshawa, ON\nhttps://durhamweb.design"
+- Sign off: "Thanks,\nDane Watts\nDurham Web Design, Durham Region, Ontario\nhttps://durhamweb.design"
 - Under 200 words in the body.
 
 RULES
