@@ -4,7 +4,7 @@
  * Plain JavaScript, no build step, no network. Works from file://.
  *
  * Everything lives in one state object, saved in this browser only
- * (localStorage key "gymDemo.v1"). If storage is blocked, the state
+ * (localStorage key "gymDemo.v2"). If storage is blocked, the state
  * is kept in memory until the tab closes.
  *
  * Shape of the state: see README.md ("Data contract").
@@ -13,8 +13,8 @@
 (function () {
   'use strict';
 
-  var KEY = 'gymDemo.v1';
-  var VERSION = 1;
+  var KEY = 'gymDemo.v2';
+  var VERSION = 2; /* 2: belts by martial art. An older saved demo starts fresh. */
 
   /* ---------- Fixed lists (not saved; same for every visitor) ---------- */
 
@@ -37,7 +37,8 @@
       blurb: 'Footwork, defence and clean punching. Great for fitness and focus.' }
   ];
 
-  /* One simple belt path for every program, so progress is easy to see.
+  /* Every belt colour the demo knows, lowest to highest. Which ones a member
+     can wear depends on the martial art: see beltPath().
      Each belt always carries its name as text (never colour alone). */
   var belts = [
     { id: 'white', label: 'White', bg: '#F2EFE7', fg: '#1A1410' },
@@ -45,10 +46,20 @@
     { id: 'orange', label: 'Orange', bg: '#D9822B', fg: '#1A1410' },
     { id: 'green', label: 'Green', bg: '#2E6B3B', fg: '#FFFFFF' },
     { id: 'blue', label: 'Blue', bg: '#2F5FA8', fg: '#FFFFFF' },
+    { id: 'purple', label: 'Purple', bg: '#6A3FA0', fg: '#FFFFFF' },
     { id: 'brown', label: 'Brown', bg: '#6B4428', fg: '#FFFFFF' },
     { id: 'black', label: 'Black', bg: '#141210', fg: '#FFFFFF' }
   ];
+  /* Only jiu-jitsu has stripes: 4 on each coloured belt. Its black belt earns degrees, up to 10. */
   var MAX_STRIPES = 4;
+  var MAX_DEGREES = 10;
+  var JUDO_PATH = ['white', 'yellow', 'orange', 'green', 'blue', 'brown', 'black'];
+  var BJJ_PATH = ['white', 'blue', 'purple', 'brown', 'black'];
+  function beltPath(discipline) {
+    return (discipline === 'bjj' ? BJJ_PATH : JUDO_PATH).map(function (id) { return find(belts, id); });
+  }
+  function hasDegrees(m) { return m.discipline === 'bjj' && m.belt === 'black'; }
+  function maxStripes(m) { return m.discipline !== 'bjj' ? 0 : (hasDegrees(m) ? MAX_DEGREES : MAX_STRIPES); }
 
   var leadStages = ['New', 'Contacted', 'Trial booked', 'Joined', 'Lost'];
 
@@ -228,7 +239,7 @@
     var events = [
       { id: 'event-1', type: 'grading', title: 'Kids and teens grading day', date: isoDate(sat1), start: '10:00', end: '13:00',
         groups: ['kids', 'teens'], disciplines: ['judo', 'bjj', 'kickboxing'], action: 'book',
-        description: 'Students show what they have learned and earn their next belt or stripe. Coaches invite students who are ready.' },
+        description: 'Students show what they have learned and earn their next belt. Coaches invite students who are ready.' },
       { id: 'event-2', type: 'grading', title: 'Adult grading day', date: isoDate(sat2), start: '11:00', end: '14:00',
         groups: ['adults'], disciplines: ['judo', 'bjj', 'kickboxing', 'muay-thai'], action: 'book',
         description: 'Adult students test for their next belt. Bring water and a clean uniform.' },
@@ -238,30 +249,30 @@
     ];
 
     var memberRows = [
-      ['Milo Hart', 'kids', 'judo', 'yellow', 2, false],
+      ['Milo Hart', 'kids', 'judo', 'yellow', 0, false],
       ['Ava Linden', 'kids', 'bjj', 'white', 4, true],
-      ['Noah Quill', 'kids', 'kickboxing', 'orange', 1, false],
-      ['Zoe Marsh', 'kids', 'judo', 'white', 3, false],
-      ['Leo Penn', 'kids', 'boxing', 'white', 1, false],
-      ['Ivy Calder', 'kids', 'bjj', 'yellow', 4, true],
+      ['Noah Quill', 'kids', 'kickboxing', 'orange', 0, false],
+      ['Zoe Marsh', 'kids', 'judo', 'white', 0, false],
+      ['Leo Penn', 'kids', 'boxing', 'white', 0, false],
+      ['Ivy Calder', 'kids', 'bjj', 'white', 4, true],
       ['Finn Ashby', 'kids', 'kickboxing', 'yellow', 0, false],
-      ['Nora Vale', 'kids', 'boxing', 'orange', 2, false],
-      ['Ethan Rowe', 'teens', 'judo', 'green', 3, false],
-      ['Maya Sterling', 'teens', 'muay-thai', 'orange', 4, true],
-      ['Liam Fairfax', 'teens', 'boxing', 'yellow', 2, false],
-      ['Chloe Dunmore', 'teens', 'kickboxing', 'green', 1, false],
+      ['Nora Vale', 'kids', 'boxing', 'orange', 0, false],
+      ['Ethan Rowe', 'teens', 'judo', 'green', 0, false],
+      ['Maya Sterling', 'teens', 'muay-thai', 'orange', 0, true],
+      ['Liam Fairfax', 'teens', 'boxing', 'yellow', 0, false],
+      ['Chloe Dunmore', 'teens', 'kickboxing', 'green', 0, false],
       ['Owen Pryce', 'teens', 'judo', 'blue', 0, false],
-      ['Ella Thorne', 'teens', 'muay-thai', 'yellow', 3, false],
-      ['Caleb Wynn', 'teens', 'kickboxing', 'white', 2, false],
+      ['Ella Thorne', 'teens', 'muay-thai', 'yellow', 0, false],
+      ['Caleb Wynn', 'teens', 'kickboxing', 'white', 0, false],
       ['Jordan Reyes', 'adults', 'bjj', 'blue', 2, false],
-      ['Priya Nandakumar', 'adults', 'muay-thai', 'green', 4, true],
-      ['Sam Okoro', 'adults', 'boxing', 'orange', 1, false],
-      ['Dana Kowal', 'adults', 'judo', 'brown', 3, false],
-      ['Marcus Lindqvist', 'adults', 'kickboxing', 'blue', 4, true],
-      ['Hana Sato', 'adults', 'bjj', 'white', 2, false],
+      ['Priya Nandakumar', 'adults', 'muay-thai', 'green', 0, true],
+      ['Sam Okoro', 'adults', 'boxing', 'orange', 0, false],
+      ['Dana Kowal', 'adults', 'judo', 'brown', 0, false],
+      ['Marcus Lindqvist', 'adults', 'kickboxing', 'blue', 0, true],
+      ['Hana Sato', 'adults', 'bjj', 'purple', 2, false],
       ['Chris Adebayo', 'adults', 'muay-thai', 'yellow', 0, false],
       ['Lucia Ferreira', 'adults', 'bjj', 'black', 1, false],
-      ['Tom Whitlock', 'adults', 'boxing', 'green', 3, false]
+      ['Tom Whitlock', 'adults', 'boxing', 'green', 0, false]
     ];
 
     var members = memberRows.map(function (r, i) {
@@ -506,6 +517,10 @@
     disciplines: disciplines,
     belts: belts,
     MAX_STRIPES: MAX_STRIPES,
+    MAX_DEGREES: MAX_DEGREES,
+    beltPath: beltPath,
+    hasDegrees: hasDegrees,
+    maxStripes: maxStripes,
     leadStages: leadStages,
     paymentStatuses: paymentStatuses,
     days: days,

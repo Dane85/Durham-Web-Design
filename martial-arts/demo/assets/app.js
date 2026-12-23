@@ -48,10 +48,15 @@
     var b = D.belt(id) || D.belts[0];
     return '<span class="belt-chip"><i class="b-' + esc(b.id) + '" aria-hidden="true"></i>' + esc(b.label) + ' belt</span>';
   }
-  function stripesHtml(n) {
+  function ordinal(n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); }
+  /* Only jiu-jitsu has stripes. A jiu-jitsu black belt shows its degrees, in marks and in words. */
+  function stripesHtml(m) {
+    var max = D.maxStripes(m), deg = D.hasDegrees(m);
+    if (!max || (deg && !m.stripes)) return '';
     var h = '<span class="stripes" aria-hidden="true">';
-    for (var i = 0; i < D.MAX_STRIPES; i++) h += '<i' + (i < n ? ' class="on"' : '') + '></i>';
-    return h + '</span><span class="sr-only">' + n + ' of ' + D.MAX_STRIPES + ' stripes</span>';
+    for (var i = 0; i < (deg ? m.stripes : max); i++) h += '<i' + (i < m.stripes ? ' class="on"' : '') + '></i>';
+    return h + '</span>' + (deg ? '<span class="small">' + ordinal(m.stripes) + ' degree</span>'
+      : '<span class="sr-only">' + m.stripes + ' of ' + max + ' stripes</span>');
   }
   function statusPill(id) {
     var p = D.paymentStatus(id);
@@ -62,8 +67,9 @@
     var day = D.day(c.day);
     return (day ? day.label : c.day) + ' ' + D.fmtTime(c.time) + ': ' + c.name;
   }
-  function nextBelt(id) {
-    for (var i = 0; i < D.belts.length - 1; i++) if (D.belts[i].id === id) return D.belts[i + 1];
+  function nextBelt(m) {
+    var path = D.beltPath(m.discipline);
+    for (var i = 0; i < path.length - 1; i++) if (path[i].id === m.belt) return path[i + 1];
     return null;
   }
   function flash(node) {
@@ -743,7 +749,7 @@
       '<div class="big-tick" aria-hidden="true">✓</div>' +
       (viaScan ? '<p class="sample-chip">Demo scan: a sample member</p>' : '') +
       '<h2 id="welcome-h" tabindex="-1">' + (already ? 'You are already in, ' : 'Welcome, ') + esc(firstName(m.name)) + '!</h2>' +
-      '<p class="belt-line">' + beltChip(m.belt) + stripesHtml(m.stripes) + '<span class="muted">' + esc(discLabel(m.discipline)) + '</span></p>' +
+      '<p class="belt-line">' + beltChip(m.belt) + stripesHtml(m) + '<span class="muted">' + esc(discLabel(m.discipline)) + '</span></p>' +
       '<p class="lead">' + (already ? 'We have you checked in at ' + esc(clock(already.at)) + ' today, ' + esc(what) + '.' : 'You are checked in ' + esc(what) + '. Have a great class.') + '</p>' +
       '<p class="muted small">' + (already ? 'No second check-in was added.' : 'Saved. ' + plural(week, 'check-in') + ' in the last 7 days. The dashboard count is updated.') + '</p>' +
       '<div class="actions"><button type="button" class="btn btn-xl" data-next-person>Next person</button><a class="link-arrow" href="index.html">See the dashboard</a></div>';
@@ -804,7 +810,7 @@
     if (m.lastStripeAt) {
       var since = D.parseDate(m.lastStripeAt);
       var n = s.attendance.filter(function (a) { return a.memberId === m.id && D.parseDate(a.at) >= since; }).length;
-      return { n: n, text: 'since last stripe (' + D.fmtDate(String(m.lastStripeAt).slice(0, 10), { short: true }) + ')' };
+      return { n: n, text: (m.lastStripeAt === m.promotedAt ? 'since new belt (' : D.hasDegrees(m) ? 'since last degree (' : 'since last stripe (') + D.fmtDate(String(m.lastStripeAt).slice(0, 10), { short: true }) + ')' };
     }
     var start = startOfDaysAgo(14);
     return { n: s.attendance.filter(function (a) { return a.memberId === m.id && onOrAfter(a.at, start); }).length, text: 'in the last 14 days' };
@@ -817,12 +823,12 @@
   }
 
   function beltActions(m, where) {
-    var nb = nextBelt(m.belt);
-    var full = m.stripes >= D.MAX_STRIPES;
+    var nb = nextBelt(m);
+    var max = D.maxStripes(m), deg = D.hasDegrees(m), full = m.stripes >= max;
     var h = '';
-    if (where !== 'ready') {
+    if (where !== 'ready' && max) {
       h += '<button type="button" class="btn btn-sm btn-quiet" data-add-stripe="' + esc(m.id) + '"' + (full ? ' disabled' : '') + '>' +
-        (full ? 'All 4 stripes' : 'Add stripe') + '<span class="sr-only">: ' + esc(m.name) + '</span></button>';
+        (full ? (deg ? 'All 10 degrees' : 'All 4 stripes') : (deg ? 'Add degree' : 'Add stripe')) + '<span class="sr-only">: ' + esc(m.name) + '</span></button>';
     }
     h += nb ? '<button type="button" class="btn btn-sm' + (m.readyToPromote ? '' : ' btn-quiet') + '" data-promote="' + esc(m.id) + '">Promote<span class="sr-only"> ' + esc(m.name) + ' to ' + esc(nb.label) + ' belt</span></button>'
       : '<span class="muted small">Top belt</span>';
@@ -841,12 +847,12 @@
 
     $('#ready-count').textContent = plural(ready.length, 'member') + ' ready';
     $('#ready-list').innerHTML = ready.length ? ready.map(function (m) {
-      var nb = nextBelt(m.belt);
+      var nb = nextBelt(m);
       return '<li id="ready-' + esc(m.id) + '"><div class="card"><h3>' + esc(m.name) + '</h3>' +
-        '<p class="belt-cell">' + beltChip(m.belt) + stripesHtml(m.stripes) + '</p>' +
+        '<p class="belt-cell">' + beltChip(m.belt) + stripesHtml(m) + '</p>' +
         '<p class="muted small">' + esc(discLabel(m.discipline)) + '. ' + (nb ? 'Next: ' + esc(nb.label) + ' belt.' : 'Already at the top belt.') + '</p>' +
         '<div class="tags">' + groupTag(m.group) + '</div><div class="act-cell">' + beltActions(m, 'ready') + '</div></div></li>';
-    }).join('') : '<li><p class="empty">No one in this view is marked ready. Add stripes below: four stripes puts a member on this list.</p></li>';
+    }).join('') : '<li><p class="empty">No one in this view is marked ready. A jiu-jitsu member goes on this list when they get their fourth stripe.</p></li>';
 
     $('#belt-result').textContent = 'Showing ' + rows.length + ' of ' + s.members.length + ' sample members.';
     var body = $('#belt-rows');
@@ -856,7 +862,7 @@
         '<th scope="row" class="cell-main" data-label="Member">' + esc(m.name) + (m.readyToPromote ? ' <span class="ready-mark">Ready</span>' : '') + '</th>' +
         '<td data-label="Group">' + groupTag(m.group) + '</td>' +
         '<td data-label="Class type">' + esc(discLabel(m.discipline)) + '</td>' +
-        '<td data-label="Belt"><span class="belt-cell">' + beltChip(m.belt) + stripesHtml(m.stripes) + '</span></td>' +
+        '<td data-label="Belt"><span class="belt-cell">' + beltChip(m.belt) + stripesHtml(m) + '</span></td>' +
         '<td data-label="Classes"><span><b>' + cn.n + '</b> <span class="muted small">' + esc(cn.text) + '</span></span></td>' +
         '<td data-label="Actions"><div class="act-cell">' + beltActions(m, 'table') + '</div></td></tr>';
     }).join('') : '<tr><td colspan="6"><p class="empty">No members match. Try another group or class type.</p></td></tr>';
@@ -891,11 +897,14 @@
         var id = add.getAttribute('data-add-stripe'), msg = '';
         D.update(function (s) {
           var m = D.find(s.members, id);
-          if (!m || m.stripes >= D.MAX_STRIPES) return;
+          if (!m) return;
+          var max = D.maxStripes(m), deg = D.hasDegrees(m);
+          if (m.stripes >= max) return;
           m.stripes += 1;
           m.lastStripeAt = nowISO();
-          if (m.stripes >= D.MAX_STRIPES) m.readyToPromote = true;
-          msg = m.name + ': stripe added (' + m.stripes + ' of ' + D.MAX_STRIPES + ')' + (m.readyToPromote && m.stripes >= D.MAX_STRIPES ? '. Now on the ready list.' : '.');
+          if (deg) { msg = m.name + ' is now ' + (m.stripes === 8 ? 'an ' : 'a ') + ordinal(m.stripes) + ' degree black belt.'; return; }
+          if (m.stripes >= max) m.readyToPromote = true;
+          msg = m.name + ': stripe added (' + m.stripes + ' of ' + max + ')' + (m.stripes >= max ? '. Now on the ready list.' : '.');
         }, 'stripe');
         if (msg) toast(msg);
         focusAfter(['[data-add-stripe="' + id + '"]', '#m-' + CSS.escape(id) + ' [data-promote]', '#belt-h']);
@@ -903,12 +912,12 @@
       }
       if (pro) {
         var pid = pro.getAttribute('data-promote');
-        var m0 = D.find(D.load().members, pid), nb = m0 ? nextBelt(m0.belt) : null;
+        var m0 = D.find(D.load().members, pid), nb = m0 ? nextBelt(m0) : null;
         if (!m0 || !nb) return;
         var from = D.belt(m0.belt);
         ask({
           title: 'Promote ' + m0.name + '?',
-          html: '<p>From <strong>' + esc(from.label) + ' belt</strong> to <strong>' + esc(nb.label) + ' belt</strong>. Stripes start again at 0.</p>' +
+          html: '<p>From <strong>' + esc(from.label) + ' belt</strong> to <strong>' + esc(nb.label) + ' belt</strong>.' + (m0.discipline !== 'bjj' ? '' : nb.id === 'black' ? ' From here they earn degrees, not stripes.' : ' Stripes start again at 0.') + '</p>' +
             '<p class="muted">Demo: this changes the sample data in this browser only.</p>',
           actions: [{ label: 'Promote to ' + nb.label + ' belt', value: 'yes', primary: true }, { label: 'Cancel', value: 'cancel' }]
         }).then(function (v) {

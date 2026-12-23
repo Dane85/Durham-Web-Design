@@ -190,21 +190,24 @@ strong, b { font-weight: 700; }
 .belt-chip i { width: 30px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(200, 180, 140, .55); flex: none; }
 .stripes { display: inline-flex; gap: 3px; vertical-align: middle; }
 .stripes i { width: 6px; height: 14px; border-radius: 1px; background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
-.stripes i.on { background: var(--gold); box-shadow: none; }
+.stripes i.on { background: #FFFFFF; box-shadow: none; }
 .b-white { background: #F2EFE7; color: #1A1410; }
 .b-yellow { background: #E8C547; color: #1A1410; }
 .b-orange { background: #D9822B; color: #1A1410; }
 .b-green { background: #2E6B3B; color: #FFFFFF; }
 .b-blue { background: #2F5FA8; color: #FFFFFF; }
+.b-purple { background: #6A3FA0; color: #FFFFFF; }
 .b-brown { background: #6B4428; color: #FFFFFF; }
 .b-black { background: #141210; color: #FFFFFF; }
 
 .belt-title { font: 700 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
 .beltpath { display: flex; gap: 4px; height: 46px; border-radius: 9px; overflow: hidden; padding: 0; margin: 0; list-style: none; }
 .beltpath li { flex: 1; display: flex; align-items: center; justify-content: center; font: 700 .8rem/1 var(--sans); letter-spacing: .03em; box-shadow: inset 0 0 0 1px rgba(128, 110, 80, .45); transform-origin: 0 50%; min-width: 0; }
+.beltpath + .belt-title, .beltpath + p.mt { margin-top: 24px; }
+.beltpath + p { margin-top: 12px; }
 @media (max-width: 520px) { .beltpath { height: 38px; gap: 2px; } .beltpath li { font-size: .66rem; letter-spacing: 0; } }
 
-/* Signature: a black belt where gold stripes slide on one by one. */
+/* Signature: a black belt where white degrees slide on one by one. */
 .belt { position: relative; height: 64px; border-radius: 10px; overflow: hidden;
   background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 6px), linear-gradient(#1b1916, #0c0b0a);
   box-shadow: inset 0 0 0 1px rgba(214, 178, 94, .35), var(--shadow); }
@@ -212,7 +215,7 @@ strong, b { font-weight: 700; }
 .belt::before { top: 10px; } .belt::after { bottom: 10px; }
 .belt .name { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #F3ECDF; font: 600 .95rem/1 var(--sans); letter-spacing: .04em; }
 .belt .tip { position: absolute; right: 28px; top: 0; bottom: 0; width: 160px; background: #2E2820; display: flex; align-items: center; justify-content: space-evenly; padding: 0 10px; box-shadow: inset 0 0 0 1px rgba(214, 178, 94, .35); }
-.belt .stripe { width: 12px; height: 100%; background: var(--gold); }
+.belt .stripe { width: 12px; height: 100%; background: #FFFFFF; }
 @media (max-width: 420px) { .belt .tip { width: 120px; right: 14px; } }
 
 /* ---------- 11. Forms ---------- */
