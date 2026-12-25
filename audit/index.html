@@ -31,7 +31,7 @@
     .done .form-success { display: block; padding-top: 8px; }
     .psi-box { text-align: left; margin-top: 22px; padding: 18px; border-radius: var(--radius); background: var(--bg-alt); border: 1px solid var(--line); }
     .psi-box p { margin: 0 0 12px; color: var(--ink-2); font-size: .95rem; }
-    .ai-report { text-align: left; margin-top: 22px; display: grid; gap: 16px; }
+    .ai-report { text-align: left; margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow-wrap: anywhere; }
     .ai-report[hidden] { display: none; }
     .ai-report h3 { font-size: 1.15rem; margin: 0; }
     .ai-loading { color: var(--ink-2); font-size: .95rem; padding: 14px 18px; border-radius: var(--radius); border: 1px dashed var(--line); }
@@ -43,11 +43,12 @@
     .ai-list li { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .ai-list b { display: block; color: var(--ink); margin-bottom: 2px; }
     .ai-list span, .ai-list p { color: var(--ink-2); font-size: .95rem; margin: 0; }
-    .ai-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 0; }
+    .ai-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 8px; margin: 0; }
     .ai-facts div { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
     .ai-facts dt { font-size: .8rem; color: var(--muted, var(--ink-2)); } .ai-facts dd { margin: 2px 0 0; font-weight: 600; color: var(--ink); }
     .ai-note { font-size: .85rem; color: var(--ink-2); }
-    @media (max-width: 860px) { .audit-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .audit-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .psi-box .btn { white-space: normal; line-height: 1.25; padding: 12px 20px; max-width: 100%; } }
   </style>
 </head>
 <body class="no-js">
