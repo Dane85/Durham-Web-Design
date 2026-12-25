@@ -68,7 +68,7 @@ How to judge each area:
 - Speed: use only server_response_ms, html_kb, scripts and stylesheets, images. This was one visit from a server in the United States, not a full speed test, so say "on our quick test" and never quote a PageSpeed or Core Web Vitals score. Under 600 ms response is good, 600 to 1500 is ok, over 1500 needs work. More than 15 external scripts or an HTML page over 300 KB is heavy.
 - Mobile: has_viewport_meta false is a clear problem. You cannot see the layout, so don't claim more than the facts show.
 - Getting in touch: tap_to_call_links, phone_number_in_text, forms, email_links. A local business with no tap-to-call link is a missed chance on phones.
-- Google basics: title, meta_description, h1, schema_types (LocalBusiness or a subtype helps local search), canonical, lang, images_missing_alt.
+- Google basics: title, meta_description, h1, schema_types (LocalBusiness or a subtype helps local search. ProfessionalService, Store, Restaurant, Dentist, HomeAndConstructionBusiness, SportsActivityLocation, HealthAndBeautyBusiness and similar types are already subtypes of LocalBusiness: count them as done and never suggest changing the type to LocalBusiness. Organization or WebSite alone does not count), canonical, lang, images_missing_alt.
 - Trust and content: https, latest_copyright_year (older than last year looks unmaintained), word_count, what the headings and text say about the business.
 
 Rules:
@@ -76,8 +76,8 @@ Rules:
 - Be honest and fair. Say what the site does well. Never insult the site or whoever built it.
 - Every finding must come from the facts or the page text. Don't guess at things you can't see.
 - Don't mention prices, packages or discounts. Don't promise rankings, traffic or results.
-- top_fixes: the 3 to 5 changes that would help this business most, most important first.
-- outreach_noticed: 2 to 4 short bullets, written to the owner ("Your site..."), that Dane could paste under "What I noticed" in a short email. Specific and polite.
+- top_fixes: up to 5 changes that would help this business most, most important first. Include only real problems shown by the facts or the page text. If the site is in good shape, give one or two, or an empty list. Never pad the list, and never list something the facts show is already done (for example, image descriptions when images_missing_alt is 0).
+- outreach_noticed: up to 4 short bullets, real observations only, written to the owner ("Your site..."), that Dane could paste under "What I noticed" in a short email. Specific and polite.
 PROMPT;
 
 $user = "MEASURED FACTS (from Dane's server):\n" . json_encode($facts, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)

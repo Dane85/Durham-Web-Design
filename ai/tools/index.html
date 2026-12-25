@@ -433,7 +433,7 @@
         var b = el('button', { class: 'btn btn-ghost btn-sm', type: 'button' }, 'Copy bullets'); b.addEventListener('click', function () { copy(noticed, b); }); box.appendChild(b);
       }
       box.appendChild(el('h3', null, 'Top fixes'));
-      var ol = el('ol', { class: 'plain' }); (r.top_fixes || []).forEach(function (x) { ol.appendChild(el('li', null, x.title + ': ' + x.how)); }); box.appendChild(ol);
+      var ol = el('ol', { class: 'plain' }); (r.top_fixes || []).forEach(function (x) { ol.appendChild(el('li', null, x.title + ': ' + x.how)); }); box.appendChild((r.top_fixes || []).length ? ol : el('p', null, 'Nothing important to fix.'));
       box.appendChild(el('p', { class: 'muted' }, 'Public report link to share: https://durhamweb.design/audit/ (they get their own instant check there).'));
     }
     async function loadAudits() {
