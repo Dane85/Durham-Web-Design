@@ -48,6 +48,22 @@ Built on dedicated **Epic Expressions** cloud infrastructure (Hetzner Ashburn No
 
 ---
 
+## 📱 Installable Apps (v2.5.0)
+
+Chrome can install two separate apps from this site, each with its own window and icon.
+
+| App | Installs from | Opens on | Manifest |
+|---|---|---|---|
+| **Durham Web Design** (blue DW circle) | `/` | `/` | `site.webmanifest` |
+| **My tools** (orange, wrench) | `/ai/tools/qr/` or `/ai/tools/` | `/ai/tools/qr/`, the QR code for `/links` | `ai/tools/app.webmanifest` |
+
+- **Install My tools first.** Its address sits inside the main app's, and once the main app is installed Chrome stops offering to install pages inside it.
+- `/ai/tools/qr/` needs no password and holds nothing private. The sales tools are one tap below it, behind the same sign-in as before.
+- `ai/tools/qr/sw.js` saves that one QR page for bad signal. It cannot reach `/ai/tools/` or any other page. After changing it, raise the `CACHE` version.
+- Icons are in `assets/images/app/`. The DW icon is the official monogram, cropped.
+
+---
+
 ## 🚀 Deployment Instructions
 
 ### 1. Git Workflow

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070b14">
+  <title>QR code | Durham Web Design</title>
+  <link rel="icon" type="image/png" href="/assets/images/app/tools-192.png">
+  <link rel="manifest" href="/ai/tools/app.webmanifest">
+  <!-- First screen of the "My tools" app. Public on purpose: only the QR code for /links, nothing private.
+       Everything is in this one file so it still opens with a bad signal (see sw.js). -->
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html { color-scheme: dark; background: #070b14; }
+    body {
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: clamp(12px, 2.4vh, 24px); text-align: center; color: #e8eef7; background: #070b14;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      font-family: "Bricolage Grotesque", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    h1 { font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    p { color: #c3cede; font-size: 1.05rem; }
+    p b { color: #38bdf8; }
+    .plate { width: min(100%, 560px, calc(100vh - 250px)); width: min(100%, 560px, calc(100dvh - 250px)); min-width: min(100%, 220px); background: #fff; border-radius: 20px; overflow: hidden; line-height: 0; }
+    .plate svg { display: block; width: 100%; height: auto; }
+    .tools {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px;
+      background: #fb923c; color: #070b14; font-size: 1.05rem; font-weight: 700; text-decoration: none;
+    }
+    .tools:focus-visible { outline: 3px solid #e8eef7; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Durham Web Design</h1>
+  <div class="plate"><svg viewBox="0 0 37 37" role="img" aria-label="QR code that opens durhamweb.design/links"><rect width="37" height="37" fill="#ffffff"/><path fill="#000000" stroke="none" shape-rendering="crispEdges" d="M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h2v1h-2zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM18 6h2v1h-2zM21 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM21 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h1v1h-1zM19 9h5v1h-5zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h1v1h-1zM16 11h2v1h-2zM19 11h3v1h-3zM23 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM14 12h2v1h-2zM18 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM27 12h1v1h-1zM4 13h2v1h-2zM7 13h3v1h-3zM16 13h2v1h-2zM19 13h2v1h-2zM24 13h3v1h-3zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h3v1h-3zM10 14h3v1h-3zM17 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM28 14h4v1h-4zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM22 15h2v1h-2zM28 15h1v1h-1zM30 15h2v1h-2zM5 16h1v1h-1zM8 16h1v1h-1zM10 16h2v1h-2zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h2v1h-2zM21 16h1v1h-1zM24 16h3v1h-3zM29 16h1v1h-1zM31 16h2v1h-2zM4 17h2v1h-2zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h5v1h-5zM23 17h3v1h-3zM6 18h2v1h-2zM10 18h2v1h-2zM14 18h2v1h-2zM17 18h2v1h-2zM21 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h4v1h-4zM4 19h2v1h-2zM8 19h2v1h-2zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h2v1h-2zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h6v1h-6zM13 20h1v1h-1zM16 20h2v1h-2zM21 20h1v1h-1zM23 20h3v1h-3zM27 20h1v1h-1zM31 20h1v1h-1zM6 21h4v1h-4zM11 21h3v1h-3zM16 21h6v1h-6zM26 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h3v1h-3zM14 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h5v1h-5zM31 22h2v1h-2zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM15 23h2v1h-2zM18 23h1v1h-1zM21 23h4v1h-4zM31 23h2v1h-2zM4 24h1v1h-1zM9 24h2v1h-2zM12 24h3v1h-3zM19 24h2v1h-2zM23 24h6v1h-6zM30 24h1v1h-1zM12 25h2v1h-2zM15 25h2v1h-2zM18 25h2v1h-2zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM14 26h2v1h-2zM20 26h2v1h-2zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h2v1h-2zM28 27h3v1h-3zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM14 28h2v1h-2zM19 28h3v1h-3zM24 28h5v1h-5zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h3v1h-3zM16 29h1v1h-1zM20 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h3v1h-3zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h3v1h-3zM17 30h2v1h-2zM22 30h1v1h-1zM28 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h2v1h-2zM17 31h2v1h-2zM21 31h4v1h-4zM27 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h3v1h-3zM16 32h1v1h-1zM20 32h2v1h-2zM24 32h2v1h-2zM27 32h3v1h-3zM31 32h1v1h-1z"/></svg></div>
+  <p>Scan with your camera to open<br><b>durhamweb.design/links</b></p>
+  <a class="tools" href="/ai/tools/">Open sales tools</a>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/ai/tools/qr/sw.js').catch(function () {});</script>
+</body>
+</html>

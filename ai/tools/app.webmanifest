@@ -1,0 +1,18 @@
+{
+  "id": "/ai/tools/",
+  "name": "My tools",
+  "short_name": "My tools",
+  "description": "QR code for the links page, with the private sales tools one tap away.",
+  "lang": "en-CA",
+  "start_url": "/ai/tools/qr/",
+  "scope": "/ai/tools/",
+  "display": "standalone",
+  "theme_color": "#070b14",
+  "background_color": "#070b14",
+  "icons": [
+    { "src": "/assets/images/app/tools-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/images/app/tools-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/images/app/tools-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/images/app/tools-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
