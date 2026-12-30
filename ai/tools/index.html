@@ -218,7 +218,7 @@
     }
     // Shows what was typed or filled in, so a wrong key or an old saved password is easy to spot.
     function showPw(on) { $('pw').type = on ? 'text' : 'password'; $('showPw').textContent = on ? 'Hide' : 'Show'; $('showPw').setAttribute('aria-pressed', on ? 'true' : 'false'); }
-    $('showPw').addEventListener('click', function () { showPw($('pw').type === 'password'); $('pw').focus(); });
+    $('showPw').addEventListener('click', function () { showPw($('pw').type === 'password'); });
     $('signInForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       showPw(false);
