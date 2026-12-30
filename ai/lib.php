@@ -408,6 +408,7 @@ Durham Web Design is a one-person web design business in Durham Region, Ontario,
   - Local Starter: $1,499.99 setup + $49.99/month care. Up to 5 custom pages, mobile-first, on-page SEO basics, hosting, SSL, security updates, nightly backups.
   - Growth Business: $2,899.99 setup + $129.99/month care. Up to 10 pages, quote and lead forms, speed tuning, 1 hour of updates each month, priority support.
   - Custom Build: from $4,999.99 setup + from $249.99/month care. Online stores, member portals, booking systems and other custom features.
+  - Martial arts gym website: $2,000 to build + $129.99/month, for the first three gyms only. Website designed and built by Dane, hosting, SSL, security updates, nightly backups, 1 hour of updates each month. Details: https://durhamweb.design/martial-arts/
   - AI website assistant add-on: from $749.99 setup + from $79.99/month, on top of a website build and care plan.
 - Payment: 50% deposit to start, the rest at launch. Care plan starts when the site goes live.
 - Timeline: most small business sites take a few weeks from deposit to launch; custom builds take longer.
