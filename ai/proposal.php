@@ -114,7 +114,7 @@ ABOUT THE BUSINESS
 {$facts}
 
 THE PROPOSAL PAGE already shows, for the package you choose: the package's fixed price, its standard deliverables, the 50% deposit schedule and the care plan. You write only:
-- tier: the package that fits the notes: "starter" (Local Starter), "growth" (Growth Business) or "custom" (Custom Build).
+- tier: the package that fits the notes: "starter" (Local Starter), "growth" (Growth Business) or "custom" (Custom Build). There is no tier for the martial arts gym offer: for a gym, still pick the closest tier, never write a price, and say in questions_for_dane that the page will show that tier's price, not the $2,000 gym price.
 - intro: 2 to 4 sentences to the client, in Dane's first-person voice, showing he understands their business and what the new site will do for them.
 - goals: 3 to 5 short outcomes the site is meant to achieve for them, from the notes.
 - extras: 0 to 4 project-specific points (title plus one-sentence description) that are part of the chosen package for this client, such as a gallery of their projects or a quote form for their services. Never add paid extras, integrations or features beyond the package; if the notes ask for something outside it, mention it in questions_for_dane instead.

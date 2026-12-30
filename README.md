@@ -34,8 +34,11 @@ Built on dedicated **Epic Expressions** cloud infrastructure (Hetzner Ashburn No
 
 ## 💰 Commercial Pricing Tiers (CAD, no HST charged)
 
+When a price changes, change it everywhere in one go: `index.html`, `martial-arts/`, `proposal/`, `assistant/chat.php`, `ai/lib.php`, this list, the Stripe links and the Notion price list.
+
 - **Local Starter:** $1,499.99 CAD setup + $49.99/mo CAD care
 - **Growth Business:** $2,899.99 CAD setup + $129.99/mo CAD care *(Featured)*
+- **Martial arts gym website:** $2,000 CAD to build + $129.99/mo CAD care, first three gyms only (`martial-arts/`)
 - **Custom App / E-Commerce:** $4,999.99+ CAD setup + $249.99+/mo CAD care
 
 ---
