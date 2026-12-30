@@ -80,7 +80,8 @@
     <section class="card" id="signInCard" hidden>
       <h2>Sign in</h2>
       <form id="signInForm" class="row">
-        <div class="field" style="flex:1;min-width:220px"><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+        <div class="field" style="flex:1;min-width:220px"><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+        <button class="btn btn-ghost" id="showPw" type="button" aria-pressed="false" aria-controls="pw">Show</button>
         <button class="btn btn-primary" type="submit">Sign in</button>
       </form>
       <div class="msg err" id="signInMsg" hidden></div>
@@ -215,8 +216,12 @@
       renderSpend(s.spend);
       loadDrafts(); loadAudits(); loadProposals(); loadInbox(); loadStatus(false);
     }
+    // Shows what was typed or filled in, so a wrong key or an old saved password is easy to spot.
+    function showPw(on) { $('pw').type = on ? 'text' : 'password'; $('showPw').textContent = on ? 'Hide' : 'Show'; $('showPw').setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    $('showPw').addEventListener('click', function () { showPw($('pw').type === 'password'); });
     $('signInForm').addEventListener('submit', async function (e) {
       e.preventDefault();
+      showPw(false);
       try { await api('/ai/tools.php', { action: 'sign_in', password: $('pw').value }); document.cookie = 'dwd_in=1; path=/; max-age=1209600; secure; samesite=lax'; location.reload(); }
       catch (err) { $('signInMsg').hidden = false; $('signInMsg').textContent = err.code === 'wrong_password' ? 'Wrong password.' : err.message; }
     });
